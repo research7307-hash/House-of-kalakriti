@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
+import { Quote, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../data/siteData';
 
 export default function Testimonials() {
@@ -57,26 +57,6 @@ export default function Testimonials() {
               Real progress from private home-visit learners, wedding couples, and online students.
             </p>
           </div>
-
-          {/* Mobile Carousel Controls */}
-          <div className="flex md:hidden items-center gap-2 self-start">
-            <button
-              type="button"
-              onClick={() => scrollToIndex(activeIndex - 1)}
-              aria-label="Previous testimonial"
-              className="h-10 w-10 rounded-full border border-[#1A1A1A]/20 hover:border-[#C59B27] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToIndex(activeIndex + 1)}
-              aria-label="Next testimonial"
-              className="h-10 w-10 rounded-full border border-[#1A1A1A]/20 hover:border-[#C59B27] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
         </div>
 
         {/* Desktop 3-Card Grid */}
@@ -91,7 +71,7 @@ export default function Testimonials() {
           <div
             ref={trackRef}
             onScroll={handleTrackScroll}
-            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 touch-pan-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 touch-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {TESTIMONIALS.map((item) => (
               <div key={item.name} className="w-[88%] shrink-0 snap-center flex">
