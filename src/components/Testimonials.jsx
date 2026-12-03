@@ -1,16 +1,45 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../data/siteData';
 
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const trackRef = useRef(null);
 
-  const prevSlide = () => {
-    setActiveIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const scrollToIndex = (targetIndex) => {
+    const wrapped = (targetIndex + TESTIMONIALS.length) % TESTIMONIALS.length;
+    setActiveIndex(wrapped);
+
+    const track = trackRef.current;
+    if (!track) return;
+    const targetCard = track.children[wrapped];
+    if (targetCard) {
+      track.scrollTo({
+        left: targetCard.offsetLeft,
+        behavior: 'smooth',
+      });
+    }
   };
 
-  const nextSlide = () => {
-    setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const { scrollLeft } = track;
+    let closestIndex = 0;
+    let minDistance = Infinity;
+
+    Array.from(track.children).forEach((child, idx) => {
+      const distance = Math.abs(child.offsetLeft - scrollLeft);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestIndex = idx;
+      }
+    });
+
+    if (closestIndex !== activeIndex) {
+      setActiveIndex(closestIndex);
+    }
   };
 
   return (
@@ -33,17 +62,17 @@ export default function Testimonials() {
           <div className="flex md:hidden items-center gap-2 self-start">
             <button
               type="button"
-              onClick={prevSlide}
+              onClick={() => scrollToIndex(activeIndex - 1)}
               aria-label="Previous testimonial"
-              className="h-10 w-10 rounded-full border border-[#1A1A1A]/20 hover:border-[#C59B27] flex items-center justify-center transition-colors"
+              className="h-10 w-10 rounded-full border border-[#1A1A1A]/20 hover:border-[#C59B27] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               type="button"
-              onClick={nextSlide}
+              onClick={() => scrollToIndex(activeIndex + 1)}
               aria-label="Next testimonial"
-              className="h-10 w-10 rounded-full border border-[#1A1A1A]/20 hover:border-[#C59B27] flex items-center justify-center transition-colors"
+              className="h-10 w-10 rounded-full border border-[#1A1A1A]/20 hover:border-[#C59B27] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -57,17 +86,28 @@ export default function Testimonials() {
           ))}
         </div>
 
-        {/* Mobile Carousel View */}
+        {/* Mobile Native Touch-Scrollable Carousel */}
         <div className="md:hidden">
-          <TestimonialCard item={TESTIMONIALS[activeIndex]} />
+          <div
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 touch-pan-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {TESTIMONIALS.map((item) => (
+              <div key={item.name} className="w-[88%] shrink-0 snap-center flex">
+                <TestimonialCard item={item} className="w-full" />
+              </div>
+            ))}
+          </div>
+
           <div className="flex items-center justify-center gap-2 mt-5">
             {TESTIMONIALS.map((item, idx) => (
               <button
                 key={item.name}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => scrollToIndex(idx)}
                 aria-label={`View review by ${item.name}`}
-                className={`h-2 rounded-full transition-all ${
+                className={`h-2 rounded-full transition-all cursor-pointer ${
                   idx === activeIndex ? 'w-6 bg-[#C59B27]' : 'w-2 bg-[#1A1A1A]/25'
                 }`}
               />
@@ -79,9 +119,11 @@ export default function Testimonials() {
   );
 }
 
-function TestimonialCard({ item }) {
+function TestimonialCard({ item, className = '' }) {
   return (
-    <article className="rounded-2xl bg-[#F3EFEA] border border-[#1A1A1A]/8 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+    <article
+      className={`rounded-2xl bg-[#F3EFEA] border border-[#1A1A1A]/8 p-7 sm:p-8 flex flex-col justify-between shadow-sm ${className}`}
+    >
       <div>
         <div className="flex items-center justify-between gap-2 mb-5">
           <div className="flex items-center gap-1 text-[#C59B27]" aria-label="5 out of 5 stars">
