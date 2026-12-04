@@ -442,3 +442,31 @@ export const TESTIMONIALS = [
       'Even over video, her camera framing and cueing are crystal clear. She spots tiny posture corrections immediately and adjusts the pace to how my energy feels that day.',
   },
 ];
+
+export const FAQ_ITEMS = [
+  {
+    question: 'Which areas in Greater Noida do you cover for home dance classes?',
+    answer:
+      'Anshika visits homes across Greater Noida, including Beta 1 & 2, Alpha 1 & 2, Gamma, Delta, Omega, and nearby residential sectors, with flexible morning and evening slots.',
+  },
+  {
+    question: 'Can complete beginners with zero dance experience join?',
+    answer:
+      'Yes! Most students start as complete beginners. Every personal session begins with basic rhythm, posture, and simple steps taught patiently at your pace in a judgment-free space.',
+  },
+  {
+    question: 'How do live online dance classes work?',
+    answer:
+      'Live private classes run over Zoom or Google Meet with clear camera framing for both hand movements and footwork, real-time posture and rhythm corrections, plus practice recap videos sent on WhatsApp after class.',
+  },
+  {
+    question: 'How early should we book Wedding Sangeet choreography?',
+    answer:
+      'Booking 3 to 4 weeks before your wedding gives comfortable rehearsal time for solo, couple, or family routines. Fast-track crash courses are also available for closer wedding dates via home visits or online rehearsals.',
+  },
+  {
+    question: 'How do I book a free trial or enquire about class fees?',
+    answer:
+      'Click any "Book a Free Trial" button or message Anshika directly on WhatsApp at 8957663306 (or call 9334730782) with your preferred dance style and whether you want home tutoring in Greater Noida or online sessions.',
+  },
+];

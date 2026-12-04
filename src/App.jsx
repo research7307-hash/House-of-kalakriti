@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import AboutProofs from './components/AboutProofs';
 import ClassFormatsSection from './components/ClassFormatsSection';
 import DanceStyles from './components/DanceStyles';
+import FAQSection from './components/FAQSection';
 import FloatingDocks from './components/FloatingDocks';
 import FormatDetailModal from './components/FormatDetailModal';
 import Hero from './components/Hero';
@@ -82,6 +83,7 @@ export default function App() {
         <LevelsSection />
         <AboutProofs onOpenTrial={openTrialModal} />
         <Testimonials />
+        <FAQSection />
       </main>
 
       <LocationFooter onOpenTrial={openTrialModal} />
