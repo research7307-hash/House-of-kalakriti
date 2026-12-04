@@ -98,6 +98,8 @@ export default function AboutProofs({ onOpenTrial }) {
                 <img
                   src={coachSrc}
                   alt="Anshika — Founder & Lead Dance Coach at House of Kalakriti"
+                  loading="lazy"
+                  decoding="async"
                   onError={() => {
                     if (coachSrc !== '/instructor.jpg') {
                       setCoachSrc('/instructor.jpg');
@@ -248,6 +250,7 @@ export default function AboutProofs({ onOpenTrial }) {
                           src={proof.src}
                           alt={proof.title}
                           loading="lazy"
+                          decoding="async"
                           className={`w-full h-full object-cover ${
                             proof.imageClass || 'object-center'
                           } group-hover:scale-105 transition-transform duration-500`}
@@ -363,6 +366,7 @@ export default function AboutProofs({ onOpenTrial }) {
                 <img
                   src={activeProof.src}
                   alt={activeProof.title}
+                  decoding="async"
                   onClick={() => setIsZoomed((prev) => !prev)}
                   title={isZoomed ? 'Click to reset zoom' : 'Click to zoom in'}
                   className={`select-none transition-all duration-200 ${

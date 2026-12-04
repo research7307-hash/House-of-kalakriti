@@ -13,6 +13,8 @@ export default function Hero({ onOpenTrial }) {
       <img
         src="/hero-poster.jpg"
         alt="House of Kalakriti dance training"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
 

@@ -34,6 +34,7 @@ export default function DanceStyles({ onSelectStyle }) {
                     src={style.image}
                     alt={style.title}
                     loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-cover ${
                       style.imageClass || 'object-center'
                     } group-hover:scale-105 transition-transform duration-500`}

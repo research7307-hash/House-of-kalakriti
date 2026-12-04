@@ -137,6 +137,8 @@ export default function LocationFooter({ onOpenTrial }) {
             <img
               src="/logo.png"
               alt="House of Kalakriti"
+              loading="lazy"
+              decoding="async"
               className="h-16 w-auto object-contain mix-blend-lighten mb-3"
             />
             <p className="text-[#A9A299] leading-relaxed">

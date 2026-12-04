@@ -44,6 +44,7 @@ export default function StyleDetailModal({ style, onClose }) {
           <img
             src={style.image}
             alt={style.title}
+            decoding="async"
             className={`w-full h-full object-cover ${style.imageClass || 'object-center'}`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/25 to-transparent" />
