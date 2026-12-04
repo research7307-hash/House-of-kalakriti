@@ -15,12 +15,12 @@ export const CONTACT = {
 };
 
 export function getStyleEnquiryWhatsAppUrl(styleTitle) {
-  const text = `Hi Anshika! I want to enquire about 1-on-1 ${styleTitle} classes at House of Kalakriti.`;
+  const text = `Hi Anshika! I want to enquire about private ${styleTitle} classes at House of Kalakriti.`;
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
 export function getStyleModalWhatsAppUrl(styleTitle) {
-  const text = `Hi Anshika! I saw House of Kalakriti and I'm interested in 1-on-1 ${styleTitle} classes. Can you share details?`;
+  const text = `Hi Anshika! I saw House of Kalakriti and I'm interested in private ${styleTitle} classes. Can you share details?`;
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
@@ -36,7 +36,7 @@ export const CLASS_FORMATS = [
   {
     id: 'home-tutoring',
     badge: 'MOST POPULAR IN GREATER NOIDA',
-    title: '1-on-1 Home Tutoring',
+    title: 'Personal Home Coaching',
     description:
       'Private dance coaching in the comfort and privacy of your own home—zero travel hassle, full personal attention, and flexible morning or evening slots.',
     bullets: [
@@ -46,9 +46,9 @@ export const CLASS_FORMATS = [
     ],
     ctaLabel: 'Enquire Home Tuition on WhatsApp',
     whatsappText:
-      'Hi Anshika! I am interested in 1-on-1 Home Dance Tutoring in Greater Noida.',
+      'Hi Anshika! I am interested in Personal Home Dance Coaching in Greater Noida.',
     modalDetails: {
-      subtitle: 'Personal 1-on-1 home visits across Greater Noida',
+      subtitle: 'Personal home visits across Greater Noida',
       sections: [
         {
           heading: 'How Home Sessions Work',
@@ -68,7 +68,7 @@ export const CLASS_FORMATS = [
   {
     id: 'live-online',
     badge: 'LEARN FROM ANYWHERE',
-    title: 'Live 1-on-1 Online Classes',
+    title: 'Live Private Online Classes',
     description:
       'Interactive live sessions via Zoom or Google Meet with real-time feedback, clear camera angles, and practice recap videos after class.',
     bullets: [
@@ -78,7 +78,7 @@ export const CLASS_FORMATS = [
     ],
     ctaLabel: 'Book Online Class on WhatsApp',
     whatsappText:
-      'Hi Anshika! I am interested in Live 1-on-1 Online Dance Classes.',
+      'Hi Anshika! I am interested in Live Private Online Dance Classes.',
     modalDetails: {
       subtitle: 'Interactive live video training via Zoom or Google Meet',
       sections: [
@@ -142,7 +142,7 @@ export const DANCE_STYLES = [
       howPerformed:
         'Belly dance focuses on smooth, controlled body isolations—moving your hips, ribcage, and shoulders independently to Middle Eastern and fusion rhythms. Movements range from soft, flowing figure-eights to crisp shimmies and graceful arm waves.',
       whatYouLearn:
-        'In 1-on-1 sessions, Anshika guides you step-by-step through posture alignment, basic hip drops, chest lifts, shimmies, and gentle combinations so every movement feels natural without straining your lower back.',
+        'In private sessions, Anshika guides you step-by-step through posture alignment, basic hip drops, chest lifts, shimmies, and gentle combinations so every movement feels natural without straining your lower back.',
       bestFor:
         'Complete beginners, women looking for joyful core toning and flexibility, and anyone wanting a graceful, confidence-boosting movement practice.',
     },
@@ -244,7 +244,7 @@ export const DANCE_STYLES = [
       howPerformed:
         'Haryanvi and North Indian folk styles celebrate earthy energy, lively foot taps, spirited hops, rhythmic claps, and joyful cultural storytelling set to dholak and folk beats.',
       whatYouLearn:
-        'In 1-on-1 training, you will build folk stamina, authentic posture, dupatta/ghagra handling, crisp regional footwork, and lively stage energy step by step.',
+        'In personal coaching, you will build folk stamina, authentic posture, dupatta/ghagra handling, crisp regional footwork, and lively stage energy step by step.',
       bestFor:
         'Cultural event performers, Sangeet family performances, folk music lovers, and anyone wanting spirited, high-energy traditional routines.',
     },
@@ -260,7 +260,7 @@ export const DANCE_STYLES = [
       whatYouLearn:
         'You will safely improve hamstring, hip, shoulder, and spine flexibility, strengthen your core, reduce stiffness from desk work, and build lasting stamina at a gentle pace.',
       bestFor:
-        'Working professionals with stiff joints, dance beginners building foundational strength, and anyone seeking guided 1-on-1 flexibility and wellness at home.',
+        'Working professionals with stiff joints, dance beginners building foundational strength, and anyone seeking guided personal flexibility and wellness at home.',
     },
   },
   {
@@ -273,7 +273,7 @@ export const DANCE_STYLES = [
       howPerformed:
         'Great dancing goes beyond steps—it lives in the eyes, subtle smiles, head tilts, and emotional connection (Abhinaya) that captivate an audience or camera lens.',
       whatYouLearn:
-        'Anshika coaches you on lyric interpretation, eye focus, natural facial expressions without overacting, camera angles, and overcoming stage fright in a supportive 1-on-1 setting.',
+        'Anshika coaches you on lyric interpretation, eye focus, natural facial expressions without overacting, camera angles, and overcoming stage fright in a supportive private setting.',
       bestFor:
         'Stage performers, reels and video creators, wedding soloists, and dancers who already know steps but want magnetic screen and stage presence.',
     },
@@ -285,7 +285,7 @@ export const LEARNING_LEVELS = [
     badge: 'BRAND NEW',
     title: 'Zero Experience Welcome',
     description:
-      'Never danced before? We start with basic rhythm, posture, and simple steps in a judgment-free 1-on-1 space.',
+      'Never danced before? We start with basic rhythm, posture, and simple steps in a judgment-free private space.',
     cardBg: 'bg-[#F3EFEA]',
     textColor: 'text-[#1A1A1A]',
     mutedColor: 'text-[#4A453F]',
@@ -420,7 +420,7 @@ export const TESTIMONIALS = [
   {
     name: 'Priya Sharma',
     location: 'Beta 1, Greater Noida',
-    format: '1-on-1 Home Visits',
+    format: 'Personal Home Visits',
     style: 'Bollywood & Fitness',
     quote:
       'I had two left feet and was nervous about joining a group class. Anshika comes home right on time, breaks every beat down patiently, and makes every hour feel effortless.',
@@ -436,7 +436,7 @@ export const TESTIMONIALS = [
   {
     name: 'Sneha Kapoor',
     location: 'Online Student',
-    format: 'Live Online 1-on-1',
+    format: 'Live Online Private Sessions',
     style: 'Contemporary & Belly Dance',
     quote:
       'Even over video, her camera framing and cueing are crystal clear. She spots tiny posture corrections immediately and adjusts the pace to how my energy feels that day.',

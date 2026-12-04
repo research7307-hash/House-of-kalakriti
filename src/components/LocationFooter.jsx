@@ -126,7 +126,7 @@ export default function LocationFooter({ onOpenTrial }) {
             </div>
 
             <p className="text-xs text-[#A9A299] leading-relaxed">
-              Private home visits across Greater Noida sectors (Beta, Alpha, Gamma, Delta, Omega &amp; nearby) plus live 1-on-1 online classes worldwide.
+              Private home visits across Greater Noida sectors (Beta, Alpha, Gamma, Delta, Omega &amp; nearby) plus live personal online classes worldwide.
             </p>
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function LocationFooter({ onOpenTrial }) {
               className="h-16 w-auto object-contain mix-blend-lighten mb-3"
             />
             <p className="text-[#A9A299] leading-relaxed">
-              Private 1-on-1 dance coaching crafted around your rhythm, comfort, and stage goals.
+              Personal home and online dance coaching crafted around your rhythm, comfort, and stage goals.
             </p>
           </div>
 
@@ -164,8 +164,8 @@ export default function LocationFooter({ onOpenTrial }) {
               Class Formats
             </h3>
             <ul className="space-y-2.5 text-[#D6CFC5]">
-              <li>1-on-1 Home Visits — Greater Noida</li>
-              <li>Live Online 1-on-1 — Worldwide</li>
+              <li>Personal Home Coaching — Greater Noida</li>
+              <li>Live Private Online Sessions — Worldwide</li>
               <li>Custom Wedding &amp; Sangeet Coaching</li>
               <li>10 Signature Dance Disciplines</li>
             </ul>

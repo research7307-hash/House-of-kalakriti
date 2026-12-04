@@ -22,7 +22,7 @@ export default function ClassFormatsSection({ onSelectFormat }) {
             Learn Your Way: At Home, Online, or For Your Big Event.
           </h2>
           <p className="mt-3 text-base sm:text-lg text-[#CFC8BE] leading-relaxed">
-            Whether you want a personal tutor visiting your living room in Greater Noida or structured 1-on-1 classes over video call, every format is built around your schedule and comfort.
+            Whether you want a personal tutor visiting your living room in Greater Noida or structured private classes over video call, every format is built around your schedule and comfort.
           </p>
         </div>
 

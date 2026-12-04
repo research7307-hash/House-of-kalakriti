@@ -134,7 +134,7 @@ export default function AboutProofs({ onOpenTrial }) {
               MEET YOUR COACH
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#FAF8F5] mt-2 leading-tight">
-              5+ Years of Real Stage &amp; 1-on-1 Dance Coaching.
+              5+ Years of Real Stage &amp; Personal Dance Coaching.
             </h2>
 
             <p className="mt-5 text-base sm:text-lg text-[#D6CFC5] leading-relaxed">
@@ -158,7 +158,7 @@ export default function AboutProofs({ onOpenTrial }) {
               <div className="rounded-xl bg-[#1A1A1A] border border-white/10 p-4">
                 <Home className="w-5 h-5 text-[#B85D3B] mb-2" />
                 <p className="text-sm font-semibold text-[#FAF8F5]">
-                  1-on-1 Home &amp; Online
+                  Personal Home &amp; Online Coaching
                 </p>
                 <p className="text-xs text-[#A9A299] mt-1">
                   Personal tutoring in Greater Noida &amp; live online

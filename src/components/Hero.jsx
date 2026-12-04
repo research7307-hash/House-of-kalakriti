@@ -47,12 +47,12 @@ export default function Hero({ onOpenTrial }) {
           <div className="inline-flex items-center gap-2 rounded-full border border-[#C59B27]/45 bg-[#C59B27]/12 px-4 py-1.5 mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#C59B27] shrink-0" />
             <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#E3BE52]">
-              1-ON-1 HOME VISITS IN GREATER NOIDA &amp; LIVE ONLINE
+              PERSONAL HOME COACHING IN GREATER NOIDA &amp; LIVE ONLINE
             </span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-[#FAF8F5]">
-            From First Steps to Stage-Ready — 1-on-1 Dance Coaching.
+            Private Home &amp; Online Dance Classes in Greater Noida
           </h1>
 
           <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#DDD6CC] max-w-xl">

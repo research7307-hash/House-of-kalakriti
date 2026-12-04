@@ -10,7 +10,7 @@ export default function DanceStyles({ onSelectStyle }) {
             10 Signature Disciplines
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#FAF8F5] mt-2">
-            Dance Styles Taught 1-on-1
+            Dance Styles Taught Privately
           </h2>
           <p className="mt-3 text-base text-[#CFC8BE]">
             Tap any card to explore what you&rsquo;ll learn, or book a style directly on WhatsApp.

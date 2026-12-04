@@ -49,7 +49,7 @@ export default function TrialModal({ isOpen, selectedStyle, onClose }) {
     setErrors({});
 
     const formattedMessage = [
-      'Hello Anshika! I would like to book a 1-on-1 Trial Session with House of Kalakriti.',
+      'Hello Anshika! I would like to book a Private Trial Session with House of Kalakriti.',
       '',
       `Name: ${name.trim()}`,
       `Address / Mode: ${address.trim()}`,
@@ -90,7 +90,7 @@ export default function TrialModal({ isOpen, selectedStyle, onClose }) {
             House of Kalakriti
           </span>
           <h2 id="trial-modal-title" className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1A1A] mt-1">
-            Book Your 1-on-1 Trial Session
+            Book Your Private Trial Session
           </h2>
           <p className="text-sm text-[#575049] mt-1.5">
             Home visits in Greater Noida or live online worldwide.

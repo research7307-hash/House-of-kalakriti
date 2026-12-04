@@ -12,7 +12,7 @@ export default function LevelsSection() {
             Step-by-Step Learning For All Levels
           </h2>
           <p className="mt-3 text-base sm:text-lg text-[#4E4841] leading-relaxed">
-            Whether you’ve never danced a beat or want to polish stage choreography, every 1-on-1 session adapts to you.
+            Whether you’ve never danced a beat or want to polish stage choreography, every private session adapts to you.
           </p>
         </div>
 
