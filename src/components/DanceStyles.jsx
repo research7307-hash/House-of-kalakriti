@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { DANCE_STYLES, getStyleEnquiryWhatsAppUrl } from '../data/siteData';
+import { DANCE_STYLES, getStyleEnquiryWhatsAppUrl, reportContactConversion } from '../data/siteData';
 
 export default function DanceStyles({ onSelectStyle }) {
   return (
@@ -61,7 +61,10 @@ export default function DanceStyles({ onSelectStyle }) {
                   href={getStyleEnquiryWhatsAppUrl(style.title)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    reportContactConversion();
+                  }}
                   className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#C59B27] hover:text-[#E3BE52] transition-colors"
                 >
                   <span>BOOK THIS STYLE</span>

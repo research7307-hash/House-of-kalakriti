@@ -24,6 +24,12 @@ export function getStyleModalWhatsAppUrl(styleTitle) {
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
+export function reportContactConversion() {
+  if (typeof window !== 'undefined' && typeof window.gtag_report_conversion === 'function') {
+    window.gtag_report_conversion();
+  }
+}
+
 export const NAV_LINKS = [
   { label: 'Dance Styles', href: '#styles' },
   { label: 'Class Formats', href: '#formats' },

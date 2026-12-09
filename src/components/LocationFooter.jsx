@@ -1,5 +1,5 @@
 import { ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { CONTACT, NAV_LINKS } from '../data/siteData';
+import { CONTACT, NAV_LINKS, reportContactConversion } from '../data/siteData';
 import { YoutubeIcon } from './SocialIcons';
 
 export default function LocationFooter({ onOpenTrial }) {
@@ -47,6 +47,7 @@ export default function LocationFooter({ onOpenTrial }) {
               <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
                   href={CONTACT.phoneHref}
+                  onClick={() => reportContactConversion()}
                   className="flex items-center justify-between rounded-xl bg-[#121212] border border-white/10 hover:border-[#3B82F6]/60 px-4 py-3.5 transition-colors"
                 >
                   <span className="flex items-center gap-3 text-sm font-medium text-[#FAF8F5]">
@@ -60,6 +61,7 @@ export default function LocationFooter({ onOpenTrial }) {
                   href={CONTACT.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => reportContactConversion()}
                   className="flex items-center justify-between rounded-xl bg-[#121212] border border-white/10 hover:border-[#25D366]/60 px-4 py-3.5 transition-colors"
                 >
                   <span className="flex items-center gap-3 text-sm font-medium text-[#FAF8F5]">
@@ -179,7 +181,11 @@ export default function LocationFooter({ onOpenTrial }) {
             </h3>
             <ul className="space-y-2.5 text-[#D6CFC5]">
               <li>
-                <a href={CONTACT.phoneHref} className="hover:text-[#C59B27] transition-colors">
+                <a
+                  href={CONTACT.phoneHref}
+                  onClick={() => reportContactConversion()}
+                  className="hover:text-[#C59B27] transition-colors"
+                >
                   Call: {CONTACT.phoneDisplay}
                 </a>
               </li>
@@ -188,6 +194,7 @@ export default function LocationFooter({ onOpenTrial }) {
                   href={CONTACT.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => reportContactConversion()}
                   className="hover:text-[#C59B27] transition-colors"
                 >
                   WhatsApp: {CONTACT.whatsappDisplay}

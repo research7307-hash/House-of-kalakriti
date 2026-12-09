@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { BookOpen, MessageCircle, Sparkles, Users, X } from 'lucide-react';
-import { getStyleModalWhatsAppUrl } from '../data/siteData';
+import { getStyleModalWhatsAppUrl, reportContactConversion } from '../data/siteData';
 
 export default function StyleDetailModal({ style, onClose }) {
   useEffect(() => {
@@ -104,6 +104,7 @@ export default function StyleDetailModal({ style, onClose }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => reportContactConversion()}
               className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1E9E52] hover:bg-[#198947] text-white font-semibold text-sm sm:text-base py-3.5 px-6 transition-colors shadow-md"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
