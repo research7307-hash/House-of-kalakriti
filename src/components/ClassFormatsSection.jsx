@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Home, Sparkles, Video } from 'lucide-react';
-import { CLASS_FORMATS, CONTACT, reportContactConversion } from '../data/siteData';
+import { CLASS_FORMATS, CONTACT } from '../data/siteData';
 
 const FORMAT_ICONS = {
   'home-tutoring': Home,
@@ -83,10 +83,7 @@ export default function ClassFormatsSection({ onSelectFormat }) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    reportContactConversion();
-                  }}
+                  onClick={(e) => e.stopPropagation()}
                   className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C59B27] hover:bg-[#D4AB37] text-[#121212] font-semibold text-xs sm:text-sm px-5 py-3.5 transition-colors shadow-sm"
                 >
                   <span>{format.ctaLabel}</span>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
-import { CONTACT, DANCE_STYLES, reportContactConversion } from '../data/siteData';
+import { CONTACT, DANCE_STYLES } from '../data/siteData';
 
 export default function TrialModal({ isOpen, selectedStyle, onClose }) {
   const [name, setName] = useState('');
@@ -60,7 +60,6 @@ export default function TrialModal({ isOpen, selectedStyle, onClose }) {
       formattedMessage
     )}`;
 
-    reportContactConversion();
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     onClose();
   };

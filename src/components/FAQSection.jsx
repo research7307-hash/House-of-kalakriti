@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
-import { CONTACT, FAQ_ITEMS, reportContactConversion } from '../data/siteData';
+import { CONTACT, FAQ_ITEMS } from '../data/siteData';
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -78,7 +78,6 @@ export default function FAQSection() {
             href={CONTACT.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => reportContactConversion()}
             className="inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] hover:bg-[#2E2A26] text-[#FAF8F5] font-semibold text-sm px-6 py-3 transition-colors shadow-sm"
           >
             <MessageCircle className="w-4 h-4 text-[#25D366]" />

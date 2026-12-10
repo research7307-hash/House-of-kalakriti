@@ -1,5 +1,5 @@
 import { MessageCircle, Phone } from 'lucide-react';
-import { CONTACT, reportContactConversion } from '../data/siteData';
+import { CONTACT } from '../data/siteData';
 import { YoutubeIcon } from './SocialIcons';
 
 export default function FloatingDocks() {
@@ -12,7 +12,6 @@ export default function FloatingDocks() {
       >
         <a
           href={CONTACT.phoneHref}
-          onClick={() => reportContactConversion()}
           title={`Call ${CONTACT.phoneDisplay}`}
           aria-label={`Call ${CONTACT.phoneDisplay}`}
           className="group relative h-11 w-11 rounded-full bg-[#2563EB] text-white hover:bg-[#3B82F6] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105"
@@ -27,7 +26,6 @@ export default function FloatingDocks() {
           href={CONTACT.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => reportContactConversion()}
           title="Chat on WhatsApp"
           aria-label="Message on WhatsApp"
           className="group relative h-11 w-11 rounded-full bg-[#25D366] text-[#121212] hover:bg-[#2be06f] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105"
@@ -60,7 +58,6 @@ export default function FloatingDocks() {
       >
         <a
           href={CONTACT.phoneHref}
-          onClick={() => reportContactConversion()}
           className="flex flex-col items-center gap-1 px-3 py-1 text-[#3B82F6]"
           aria-label="Call"
         >
@@ -72,7 +69,6 @@ export default function FloatingDocks() {
           href={CONTACT.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => reportContactConversion()}
           className="flex flex-col items-center gap-1 px-3 py-1 text-[#25D366]"
           aria-label="WhatsApp"
         >
