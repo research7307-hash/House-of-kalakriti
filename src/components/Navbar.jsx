@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
-import { CONTACT, NAV_LINKS } from '../data/siteData';
+import { CONTACT, NAV_LINKS, trackCallClick } from '../data/siteData';
 
 export default function Navbar({ onOpenTrial }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -59,6 +59,7 @@ export default function Navbar({ onOpenTrial }) {
         <div className="flex items-center gap-2.5">
           <a
             href={CONTACT.phoneHref}
+            onClick={() => trackCallClick()}
             className="inline-flex items-center gap-2 rounded-full bg-[#C59B27] hover:bg-[#D4AB37] text-[#121212] font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 transition-colors shadow-sm"
           >
             <Phone className="w-4 h-4 shrink-0" />

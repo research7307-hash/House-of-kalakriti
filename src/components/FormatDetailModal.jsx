@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRight, CheckCircle2, Home, MessageCircle, Sparkles, Video, X } from 'lucide-react';
-import { CONTACT } from '../data/siteData';
+import { CONTACT, trackWhatsAppClick } from '../data/siteData';
 
 const FORMAT_ICONS = {
   'home-tutoring': Home,
@@ -96,6 +96,7 @@ export default function FormatDetailModal({ format, onClose }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick()}
               className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1E9E52] hover:bg-[#198947] text-white font-semibold text-sm sm:text-base py-3.5 px-6 transition-colors shadow-md"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
