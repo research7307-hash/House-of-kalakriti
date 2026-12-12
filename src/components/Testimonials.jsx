@@ -51,10 +51,10 @@ export default function Testimonials() {
               Student Stories
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1A1A1A] mt-2">
-              Trusted Across Greater Noida &amp; Online
+              Trusted by Live Online Students
             </h2>
             <p className="mt-3 text-base sm:text-lg text-[#4E4841]">
-              Real progress from private home-visit learners, wedding couples, and online students.
+              Real progress from kids, beginners, women, and adult learners learning comfortably from home.
             </p>
           </div>
         </div>

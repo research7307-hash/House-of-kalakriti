@@ -50,7 +50,7 @@ export default function StyleDetailModal({ style, onClose }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/25 to-transparent" />
           <div className="absolute bottom-5 left-6 right-12">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E3BE52]">
-              Personal Home &amp; Online Coaching
+              Live Online Personal Coaching
             </span>
             <h2
               id="style-detail-title"
@@ -81,7 +81,7 @@ export default function StyleDetailModal({ style, onClose }) {
             <div className="rounded-xl bg-[#F3EFEA] border border-[#E4DDD3] p-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#9A7514]">
                 <BookOpen className="w-4 h-4 shrink-0" />
-                <span>What You Will Learn in Private Sessions</span>
+                <span>What You Will Learn in Live Online Sessions</span>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-[#2D2925]">
                 {style.details.whatYouLearn}
@@ -108,7 +108,7 @@ export default function StyleDetailModal({ style, onClose }) {
               className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1E9E52] hover:bg-[#198947] text-white font-semibold text-sm sm:text-base py-3.5 px-6 transition-colors shadow-md"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
-              <span>Book {style.title} on WhatsApp</span>
+              <span>Book Your Trial — {style.title}</span>
             </a>
           </div>
         </div>

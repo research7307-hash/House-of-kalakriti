@@ -7,21 +7,21 @@ export default function DanceStyles({ onSelectStyle }) {
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-12 sm:mb-14 px-2 sm:px-0">
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B27]">
-            10 Signature Disciplines
+            Live Online Disciplines
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#FAF8F5] mt-2">
-            Dance Styles Taught Privately
+            Dance Styles Taught Live Online
           </h2>
           <p className="mt-3 text-base text-[#CFC8BE]">
-            Tap any card to explore what you&rsquo;ll learn, or book a style directly on WhatsApp.
+            Live online classes for kids, beginners, women, and all age groups—tap any card to explore or book your trial on WhatsApp.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-5">
+        <div className="flex flex-wrap justify-center gap-3.5 sm:gap-5">
           {DANCE_STYLES.map((style) => (
             <article
               key={style.id}
-              className="group rounded-2xl overflow-hidden bg-[#191919] border border-white/10 hover:border-[#C59B27]/55 transition-all duration-300 flex flex-col justify-between"
+              className="group w-[calc(50%-0.4375rem)] lg:w-[calc(33.333%-0.85rem)] rounded-2xl overflow-hidden bg-[#191919] border border-white/10 hover:border-[#C59B27]/55 transition-all duration-300 flex flex-col justify-between"
             >
               {/* Action 1: Click card image/title/body to open editorial Style Detail Modal */}
               <button
@@ -45,18 +45,18 @@ export default function DanceStyles({ onSelectStyle }) {
                   </span>
                 </div>
 
-                <div className="p-3.5 sm:p-4 pb-2 flex-1">
-                  <h3 className="text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-[#FAF8F5] group-hover:text-[#E3BE52] transition-colors leading-snug">
+                <div className="p-3.5 sm:p-5 pb-2 flex-1">
+                  <h3 className="text-xs sm:text-base font-bold uppercase tracking-[0.1em] text-[#FAF8F5] group-hover:text-[#E3BE52] transition-colors leading-snug">
                     {style.title}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-[13px] text-[#C7C0B6] leading-relaxed line-clamp-2">
+                  <p className="mt-1.5 text-xs sm:text-sm text-[#C7C0B6] leading-relaxed line-clamp-2">
                     {style.description}
                   </p>
                 </div>
               </button>
 
               {/* Action 2: Direct WhatsApp link */}
-              <div className="px-3.5 sm:px-4 pb-4 pt-2">
+              <div className="px-3.5 sm:px-5 pb-4 pt-2">
                 <a
                   href={getStyleEnquiryWhatsAppUrl(style.title)}
                   target="_blank"
@@ -65,10 +65,10 @@ export default function DanceStyles({ onSelectStyle }) {
                     e.stopPropagation();
                     trackWhatsAppClick();
                   }}
-                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#C59B27] hover:text-[#E3BE52] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[rgba(248,245,238,0.85)] group-hover:text-[#E6C767] hover:text-[#E6C767] transition-colors duration-300"
                 >
-                  <span>BOOK THIS STYLE</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                  <span>BOOK YOUR TRIAL</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-[4px]" />
                 </a>
               </div>
             </article>

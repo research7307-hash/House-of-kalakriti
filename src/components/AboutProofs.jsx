@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   ChevronLeft,
   ChevronRight,
   Home,
+  Maximize2,
   Pause,
   Play,
   RotateCcw,
@@ -14,9 +15,9 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { CONTACT, PROOF_ITEMS, isVideoProof } from '../data/siteData';
+import { CONTACT, LIVE_TRIAL_WHATSAPP_URL, PROOF_ITEMS, isVideoProof, trackWhatsAppClick } from '../data/siteData';
 
-export default function AboutProofs({ onOpenTrial }) {
+export default function AboutProofs() {
   const [coachSrc, setCoachSrc] = useState('/proofs/anshika-coach.jpg');
   const [coachUnavailable, setCoachUnavailable] = useState(false);
   const [activeProofIndex, setActiveProofIndex] = useState(null);
@@ -25,8 +26,104 @@ export default function AboutProofs({ onOpenTrial }) {
   const [isVideoMuted, setIsVideoMuted] = useState(false);
   const lightboxVideoRef = useRef(null);
 
+  // Split proofs into Photos (Card 1) and Videos (Card 2) while keeping full index for lightbox
+  const photoProofs = useMemo(
+    () =>
+      PROOF_ITEMS.map((item, idx) => ({ ...item, originalIndex: idx })).filter(
+        (item) => !isVideoProof(item)
+      ),
+    []
+  );
+  const videoProofs = useMemo(
+    () =>
+      PROOF_ITEMS.map((item, idx) => ({ ...item, originalIndex: idx })).filter((item) =>
+        isVideoProof(item)
+      ),
+    []
+  );
+
+  // Card 1: Photo slideshow state
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [isPhotoPaused, setIsPhotoPaused] = useState(false);
+  const photoTouchStartX = useRef(null);
+
+  // Card 2: Video carousel state
+  const [videoIndex, setVideoIndex] = useState(0);
+  const [inlinePlayingIndex, setInlinePlayingIndex] = useState(null);
+  const [isVideoCardHovered, setIsVideoCardHovered] = useState(false);
+  const cardVideoRefs = useRef([]);
+  const videoTouchStartX = useRef(null);
+
+  const activePhoto = photoProofs[photoIndex] || null;
+  const activeVideo = videoProofs[videoIndex] || null;
+
   const activeProof = activeProofIndex !== null ? PROOF_ITEMS[activeProofIndex] : null;
   const activeIsVideo = isVideoProof(activeProof);
+
+  const nextPhoto = useCallback(() => {
+    if (!photoProofs.length) return;
+    setPhotoIndex((prev) => (prev + 1) % photoProofs.length);
+  }, [photoProofs.length]);
+
+  const prevPhoto = useCallback(() => {
+    if (!photoProofs.length) return;
+    setPhotoIndex((prev) => (prev - 1 + photoProofs.length) % photoProofs.length);
+  }, [photoProofs.length]);
+
+  const pauseAllInlineVideos = useCallback(() => {
+    cardVideoRefs.current.forEach((vid) => {
+      if (vid && !vid.paused) {
+        vid.pause();
+      }
+    });
+    setInlinePlayingIndex(null);
+  }, []);
+
+  const nextVideo = useCallback(() => {
+    if (!videoProofs.length) return;
+    pauseAllInlineVideos();
+    setVideoIndex((prev) => (prev + 1) % videoProofs.length);
+  }, [videoProofs.length, pauseAllInlineVideos]);
+
+  const prevVideo = useCallback(() => {
+    if (!videoProofs.length) return;
+    pauseAllInlineVideos();
+    setVideoIndex((prev) => (prev - 1 + videoProofs.length) % videoProofs.length);
+  }, [videoProofs.length, pauseAllInlineVideos]);
+
+  // Card 1 auto-glide every 4s (pauses on hover, touch, or open lightbox/zoom)
+  useEffect(() => {
+    if (photoProofs.length <= 1 || isPhotoPaused || activeProofIndex !== null) {
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setPhotoIndex((prev) => (prev + 1) % photoProofs.length);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [photoProofs.length, isPhotoPaused, activeProofIndex]);
+
+  const handlePlayInlineVideo = (idx) => {
+    cardVideoRefs.current.forEach((vid, i) => {
+      if (vid && i !== idx && !vid.paused) {
+        vid.pause();
+      }
+    });
+    const target = cardVideoRefs.current[idx];
+    if (!target) return;
+    target.muted = false;
+    target.play().catch(() => {
+      // Fallback if browser policy blocks unmuted play without direct gesture
+    });
+    setInlinePlayingIndex(idx);
+  };
+
+  const openLightbox = (originalIndex) => {
+    pauseAllInlineVideos();
+    setIsZoomed(false);
+    setIsVideoPlaying(true);
+    setIsVideoMuted(false);
+    setActiveProofIndex(originalIndex);
+  };
 
   const goPrev = () => {
     setIsZoomed(false);
@@ -140,10 +237,10 @@ export default function AboutProofs({ onOpenTrial }) {
             </h2>
 
             <p className="mt-5 text-base sm:text-lg text-[#D6CFC5] leading-relaxed">
-              Hi, I&rsquo;m Anshika&mdash;founder of House of Kalakriti. Over the past 5+ years, I have trained beginners, kids, and adults across 10 dance and movement styles through personal home tutoring in Greater Noida, live online coaching, and custom wedding sangeet choreography.
+              Hi, I&rsquo;m Anshika&mdash;founder of House of Kalakriti. Over the past 5+ years, I have trained kids, beginners, women, and learners of all age groups across 9 dance and movement styles through live interactive online classes from home.
             </p>
             <p className="mt-4 text-base text-[#BEB7AD] leading-relaxed">
-              Beyond private sessions, I have led official dance workshops at NTPC Singrauli (2024) and NTPC Faridabad (2026)&mdash;including choreographing, rehearsing, and managing a complete 60-student stage event from start to finish. Whether you are preparing a family sangeet routine or learning your very first steps at home, every class is broken down patiently so you feel confident on the floor.
+              Beyond online coaching, I have led official dance workshops at NTPC Singrauli (2024) and NTPC Faridabad (2026)&mdash;including choreographing, rehearsing, and managing a complete 60-student stage event from start to finish. Whether you are learning your very first steps or building confidence, every live session is broken down patiently at your own pace.
             </p>
 
             {/* Trust Pillars */}
@@ -160,125 +257,365 @@ export default function AboutProofs({ onOpenTrial }) {
               <div className="rounded-xl bg-[#1A1A1A] border border-white/10 p-4">
                 <Home className="w-5 h-5 text-[#B85D3B] mb-2" />
                 <p className="text-sm font-semibold text-[#FAF8F5]">
-                  Personal Home &amp; Online Coaching
+                  Live Online Personal Coaching
                 </p>
                 <p className="text-xs text-[#A9A299] mt-1">
-                  Personal tutoring in Greater Noida &amp; live online
+                  Interactive Zoom &amp; Meet sessions at your pace
                 </p>
               </div>
               <div className="rounded-xl bg-[#1A1A1A] border border-white/10 p-4">
                 <Sparkles className="w-5 h-5 text-[#C59B27] mb-2" />
                 <p className="text-sm font-semibold text-[#FAF8F5]">
-                  Wedding Sangeet Specialist
+                  Kids, Beginners &amp; All Ages
                 </p>
                 <p className="text-xs text-[#A9A299] mt-1">
-                  5+ years custom solo, couple &amp; family routines
+                  5+ years step-by-step guidance from home
                 </p>
               </div>
             </div>
 
             <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => onOpenTrial()}
-                className="inline-flex items-center gap-2 rounded-full bg-[#C59B27] hover:bg-[#D4AB37] text-[#121212] font-semibold text-sm px-7 py-3.5 transition-colors cursor-pointer"
+              <a
+                href={LIVE_TRIAL_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick()}
+                className="btn-champagne-gold inline-flex items-center gap-2 rounded-full text-sm px-7 py-3.5 shadow-lg"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>Book a Free Trial with Anshika</span>
-              </button>
+                <span>Book Your Trial</span>
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Real Certificates, Awards & Performance Proofs Gallery */}
-        <div className="mt-20 pt-16 border-t border-white/10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        {/* Compact 2-Card Showcase: Certificates & Stage Photos + Live Performance Clips */}
+        <div className="mt-16 sm:mt-20 pt-14 sm:pt-16 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B85D3B]">
-                Verified Credentials &amp; Live Clips
+                IN THE STUDIO &amp; ON STAGE
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#FAF8F5] mt-1.5">
-                Certificates, Awards &amp; Performance Proofs
+                Workshops, Performances &amp; Student Moments
               </h3>
             </div>
             <p className="text-sm text-[#A9A299]">
-              Click any photo to zoom or clip to watch with sound.
+              A look inside our classes, community workshops, and milestones along the way.
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-5">
-            {PROOF_ITEMS.map((proof, index) => {
-              const isVideo = isVideoProof(proof);
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* CARD 1 (Left): Certificates & Stage Photos Auto-Gliding Slideshow */}
+            {activePhoto && (
+              <div
+                className="rounded-2xl bg-[#191919] border border-white/12 overflow-hidden flex flex-col shadow-xl"
+                onMouseEnter={() => setIsPhotoPaused(true)}
+                onMouseLeave={() => setIsPhotoPaused(false)}
+                onTouchStart={(e) => {
+                  setIsPhotoPaused(true);
+                  photoTouchStartX.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  const startX = photoTouchStartX.current;
+                  const endX = e.changedTouches[0]?.clientX ?? null;
+                  photoTouchStartX.current = null;
+                  if (startX !== null && endX !== null) {
+                    const deltaX = endX - startX;
+                    if (Math.abs(deltaX) > 40) {
+                      if (deltaX < 0) nextPhoto();
+                      else prevPhoto();
+                    }
+                  }
+                  window.setTimeout(() => setIsPhotoPaused(false), 2500);
+                }}
+              >
+                {/* Card Header */}
+                <div className="px-4 sm:px-5 py-3 bg-[#151515] border-b border-white/10 flex items-center justify-between gap-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E3BE52]">
+                    WORKSHOPS &amp; STAGE MOMENTS
+                  </span>
+                  <span className="text-xs font-medium text-[#A9A299]">
+                    {photoIndex + 1} / {photoProofs.length}
+                  </span>
+                </div>
 
-              return (
-                <button
-                  key={proof.id}
-                  type="button"
-                  onClick={() => {
-                    setIsZoomed(false);
-                    setIsVideoPlaying(true);
-                    setIsVideoMuted(false);
-                    setActiveProofIndex(index);
-                  }}
-                  className="group text-left w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)] rounded-2xl overflow-hidden bg-[#191919] border border-white/12 hover:border-[#C59B27]/65 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C59B27] cursor-pointer flex flex-col"
-                >
-                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0E0E0E]">
-                    {isVideo ? (
-                      <>
-                        <video
-                          src={proof.src}
-                          muted
-                          loop
-                          autoPlay
-                          playsInline
-                          preload="metadata"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212]/88 border border-[#C59B27]/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E3BE52] shadow-md">
-                          <Play className="w-3 h-3 fill-[#E3BE52]" />
-                          <span>VIDEO PROOF</span>
-                        </span>
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-                          <span className="h-11 w-11 rounded-full bg-[#121212]/80 border border-[#C59B27]/65 text-[#E3BE52] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all shadow-lg">
-                            <Play className="w-5 h-5 fill-[#E3BE52] ml-0.5" />
-                          </span>
-                        </div>
-                      </>
-                    ) : (
-                      <>
+                {/* Sliding Photo Track (Right-to-Left Smooth Glide) */}
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#0E0E0E]">
+                  <div
+                    className="flex h-full transition-transform duration-500 ease-out"
+                    style={{ transform: `translateX(-${photoIndex * 100}%)` }}
+                  >
+                    {photoProofs.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => openLightbox(item.originalIndex)}
+                        aria-label={`Zoom ${item.title}`}
+                        className="group relative w-full h-full shrink-0 cursor-zoom-in focus:outline-none"
+                      >
                         <img
-                          src={proof.src}
-                          alt={proof.title}
+                          src={item.src}
+                          alt={item.title}
                           loading="lazy"
                           decoding="async"
                           className={`w-full h-full object-cover ${
-                            proof.imageClass || 'object-center'
-                          } group-hover:scale-105 transition-transform duration-500`}
+                            item.imageClass || 'object-center'
+                          } group-hover:scale-[1.03] transition-transform duration-500`}
                         />
-                        <div className="absolute inset-0 bg-black/15 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-                          <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 rounded-full bg-[#121212]/90 border border-[#C59B27]/50 px-3.5 py-1.5 text-xs font-medium text-[#FAF8F5]">
-                            <ZoomIn className="w-3.5 h-3.5 text-[#C59B27]" />
-                            <span>Inspect</span>
-                          </span>
-                        </div>
-                      </>
-                    )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
+                        <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212]/85 border border-[#C59B27]/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#FAF8F5] shadow-md">
+                          <ZoomIn className="w-3 h-3 text-[#E3BE52]" />
+                          <span>Zoom</span>
+                        </span>
+                      </button>
+                    ))}
                   </div>
 
-                  <div className="p-4 flex-1 flex flex-col">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C59B27]">
-                      {proof.tag}
+                  {/* Left / Right Arrows */}
+                  {photoProofs.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          prevPhoto();
+                        }}
+                        aria-label="Previous certificate or photo"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          nextPhoto();
+                        }}
+                        aria-label="Next certificate or photo"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Caption, Badge & Pagination Dots */}
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <span className="inline-block rounded-full bg-[#C59B27]/12 border border-[#C59B27]/35 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E3BE52]">
+                      {activePhoto.tag}
                     </span>
-                    <h4 className="text-sm font-semibold text-[#FAF8F5] mt-1 leading-snug">
-                      {proof.title}
+                    <h4 className="text-base sm:text-lg font-semibold text-[#FAF8F5] mt-2 leading-snug">
+                      {activePhoto.title}
                     </h4>
-                    <p className="text-xs text-[#A9A299] mt-1.5 leading-relaxed">
-                      {proof.caption}
+                    <p className="text-xs sm:text-sm text-[#A9A299] mt-1 leading-relaxed line-clamp-2">
+                      {activePhoto.caption}
                     </p>
                   </div>
-                </button>
-              );
-            })}
+
+                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/8">
+                    <div className="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Photo slides">
+                      {photoProofs.map((item, idx) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setPhotoIndex(idx)}
+                          aria-label={`Show photo ${idx + 1}: ${item.title}`}
+                          aria-selected={idx === photoIndex}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                            idx === photoIndex
+                              ? 'w-6 bg-[#C59B27]'
+                              : 'w-2 bg-white/25 hover:bg-white/50'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => openLightbox(activePhoto.originalIndex)}
+                      className="text-xs font-semibold text-[#E3BE52] hover:text-[#FAF8F5] transition-colors cursor-pointer shrink-0"
+                    >
+                      Inspect Full Size
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* CARD 2 (Right): Live Workshops & Performance Clips Carousel */}
+            {activeVideo && (
+              <div
+                className="rounded-2xl bg-[#191919] border border-white/12 overflow-hidden flex flex-col shadow-xl"
+                onMouseEnter={() => setIsVideoCardHovered(true)}
+                onMouseLeave={() => setIsVideoCardHovered(false)}
+                onTouchStart={(e) => {
+                  videoTouchStartX.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  const startX = videoTouchStartX.current;
+                  const endX = e.changedTouches[0]?.clientX ?? null;
+                  videoTouchStartX.current = null;
+                  if (startX !== null && endX !== null) {
+                    const deltaX = endX - startX;
+                    if (Math.abs(deltaX) > 40) {
+                      if (deltaX < 0) nextVideo();
+                      else prevVideo();
+                    }
+                  }
+                }}
+                data-hovered={isVideoCardHovered ? 'true' : 'false'}
+              >
+                {/* Card Header */}
+                <div className="px-4 sm:px-5 py-3 bg-[#151515] border-b border-white/10 flex items-center justify-between gap-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E3BE52]">
+                    DANCE &amp; CLASS CLIPS
+                  </span>
+                  <span className="text-xs font-medium text-[#A9A299]">
+                    {videoIndex + 1} / {videoProofs.length}
+                  </span>
+                </div>
+
+                {/* Video Track */}
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#0E0E0E]">
+                  <div
+                    className="flex h-full transition-transform duration-500 ease-out"
+                    style={{ transform: `translateX(-${videoIndex * 100}%)` }}
+                  >
+                    {videoProofs.map((clip, idx) => {
+                      const isPlayingThis = inlinePlayingIndex === idx;
+                      return (
+                        <div key={clip.id} className="relative w-full h-full shrink-0 bg-[#0A0A0A]">
+                          <video
+                            ref={(el) => {
+                              cardVideoRefs.current[idx] = el;
+                            }}
+                            src={clip.src}
+                            controls={isPlayingThis}
+                            playsInline
+                            preload="metadata"
+                            onPlay={() => setInlinePlayingIndex(idx)}
+                            onPause={() => {
+                              setInlinePlayingIndex((prev) => (prev === idx ? null : prev));
+                            }}
+                            onEnded={() => {
+                              setInlinePlayingIndex((prev) => (prev === idx ? null : prev));
+                            }}
+                            className="w-full h-full object-cover"
+                          />
+
+                          {!isPlayingThis && (
+                            <button
+                              type="button"
+                              onClick={() => handlePlayInlineVideo(idx)}
+                              aria-label={`Play ${clip.title} with sound`}
+                              className="group absolute inset-0 bg-black/30 hover:bg-black/45 transition-colors flex items-center justify-center cursor-pointer focus:outline-none"
+                            >
+                              <span className="h-14 w-14 rounded-full bg-[#121212]/85 border border-[#C59B27]/75 text-[#E3BE52] flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl">
+                                <Play className="w-6 h-6 fill-[#E3BE52] ml-0.5" />
+                              </span>
+                            </button>
+                          )}
+
+                          <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212]/88 border border-[#C59B27]/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E3BE52] shadow-md">
+                            <Play className="w-3 h-3 fill-[#E3BE52]" />
+                            <span>STAGE CLIP</span>
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openLightbox(clip.originalIndex);
+                            }}
+                            aria-label={`Open ${clip.title} in full view`}
+                            className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#121212]/85 hover:bg-[#C59B27] border border-white/20 text-[#FAF8F5] hover:text-[#121212] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer shadow-md"
+                          >
+                            <Maximize2 className="w-3 h-3" />
+                            <span>Expand</span>
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Left / Right Arrows */}
+                  {videoProofs.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          prevVideo();
+                        }}
+                        aria-label="Previous video clip"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          nextVideo();
+                        }}
+                        aria-label="Next video clip"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Caption, Badge & Pagination Dots */}
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <span className="inline-block rounded-full bg-[#C59B27]/12 border border-[#C59B27]/35 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E3BE52]">
+                      {activeVideo.tag}
+                    </span>
+                    <h4 className="text-base sm:text-lg font-semibold text-[#FAF8F5] mt-2 leading-snug">
+                      {activeVideo.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-[#A9A299] mt-1 leading-relaxed line-clamp-2">
+                      {activeVideo.caption}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/8">
+                    <div className="flex items-center gap-1.5" role="tablist" aria-label="Video slides">
+                      {videoProofs.map((clip, idx) => (
+                        <button
+                          key={clip.id}
+                          type="button"
+                          onClick={() => {
+                            pauseAllInlineVideos();
+                            setVideoIndex(idx);
+                          }}
+                          aria-label={`Show clip ${idx + 1}: ${clip.title}`}
+                          aria-selected={idx === videoIndex}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                            idx === videoIndex
+                              ? 'w-6 bg-[#C59B27]'
+                              : 'w-2 bg-white/25 hover:bg-white/50'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => openLightbox(activeVideo.originalIndex)}
+                      className="text-xs font-semibold text-[#E3BE52] hover:text-[#FAF8F5] transition-colors cursor-pointer shrink-0"
+                    >
+                      Watch in Modal
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -381,7 +718,7 @@ export default function AboutProofs({ onOpenTrial }) {
               <button
                 type="button"
                 onClick={goPrev}
-                aria-label="Previous proof"
+                aria-label="Previous item"
                 className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -390,7 +727,7 @@ export default function AboutProofs({ onOpenTrial }) {
               <button
                 type="button"
                 onClick={goNext}
-                aria-label="Next proof"
+                aria-label="Next item"
                 className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />

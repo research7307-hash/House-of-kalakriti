@@ -36,3 +36,16 @@
 .animate-modal-enter {
   animation: modalEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+.btn-champagne-gold {
+  background: linear-gradient(135deg, #E8C96B 0%, #C69C2B 100%);
+  color: #12110F;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-champagne-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+  filter: brightness(1.03);
+}

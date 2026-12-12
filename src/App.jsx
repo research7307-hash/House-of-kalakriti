@@ -1,25 +1,23 @@
 import { useCallback, useEffect, useState } from 'react';
 import AboutProofs from './components/AboutProofs';
-import ClassFormatsSection from './components/ClassFormatsSection';
 import DanceStyles from './components/DanceStyles';
 import FAQSection from './components/FAQSection';
 import FloatingDocks from './components/FloatingDocks';
-import FormatDetailModal from './components/FormatDetailModal';
 import Hero from './components/Hero';
+import HowItWorksSection from './components/HowItWorksSection';
 import LevelsSection from './components/LevelsSection';
 import LocationFooter from './components/LocationFooter';
 import Navbar from './components/Navbar';
 import StyleDetailModal from './components/StyleDetailModal';
 import Testimonials from './components/Testimonials';
 import TrialModal from './components/TrialModal';
-import { DANCE_STYLES } from './data/siteData';
+import { TRIAL_STYLE_OPTIONS } from './data/siteData';
 
 const SESSION_MODAL_KEY = 'kalakriti_trial_modal_seen';
 
 export default function App() {
   const [trialModalOpen, setTrialModalOpen] = useState(false);
   const [activeStyleDetail, setActiveStyleDetail] = useState(null);
-  const [activeFormatDetail, setActiveFormatDetail] = useState(null);
 
   // Auto-open compact WhatsApp trial modal 2.5 seconds after load (once per session)
   useEffect(() => {
@@ -41,19 +39,12 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const openTrialModal = useCallback(() => {
-    setActiveStyleDetail(null);
-    setActiveFormatDetail(null);
-    setTrialModalOpen(true);
-  }, []);
-
   const closeTrialModal = useCallback(() => {
     setTrialModalOpen(false);
   }, []);
 
   const openStyleDetail = useCallback((styleObj) => {
     setTrialModalOpen(false);
-    setActiveFormatDetail(null);
     setActiveStyleDetail(styleObj);
   }, []);
 
@@ -61,47 +52,32 @@ export default function App() {
     setActiveStyleDetail(null);
   }, []);
 
-  const openFormatDetail = useCallback((formatObj) => {
-    setTrialModalOpen(false);
-    setActiveStyleDetail(null);
-    setActiveFormatDetail(formatObj);
-  }, []);
-
-  const closeFormatDetail = useCallback(() => {
-    setActiveFormatDetail(null);
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#121212] text-[#FAF8F5]">
-      <Navbar onOpenTrial={openTrialModal} />
+      <Navbar />
       <FloatingDocks />
 
       <main>
-        <Hero onOpenTrial={openTrialModal} />
+        <Hero />
         <DanceStyles onSelectStyle={openStyleDetail} />
-        <ClassFormatsSection onSelectFormat={openFormatDetail} />
+        <HowItWorksSection />
         <LevelsSection />
-        <AboutProofs onOpenTrial={openTrialModal} />
+        <AboutProofs />
         <Testimonials />
         <FAQSection />
       </main>
 
-      <LocationFooter onOpenTrial={openTrialModal} />
+      <LocationFooter />
 
       <TrialModal
         isOpen={trialModalOpen}
-        selectedStyle={DANCE_STYLES[0].title}
+        selectedStyle={TRIAL_STYLE_OPTIONS[0]}
         onClose={closeTrialModal}
       />
 
       <StyleDetailModal
         style={activeStyleDetail}
         onClose={closeStyleDetail}
-      />
-
-      <FormatDetailModal
-        format={activeFormatDetail}
-        onClose={closeFormatDetail}
       />
     </div>
   );

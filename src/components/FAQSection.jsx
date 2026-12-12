@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
-import { CONTACT, FAQ_ITEMS, trackWhatsAppClick } from '../data/siteData';
+import { FAQ_ITEMS, LIVE_TRIAL_WHATSAPP_URL, trackWhatsAppClick } from '../data/siteData';
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(null);
 
   return (
     <section
@@ -19,7 +19,7 @@ export default function FAQSection() {
             Frequently Asked Questions
           </h2>
           <p className="mt-3 text-base text-[#4E4841]">
-            Quick answers on home visits in Greater Noida, live online classes, beginner comfort, and wedding routines.
+            Quick answers about our live online dance classes, beginner comfort, and trial sessions.
           </p>
         </div>
 
@@ -75,14 +75,14 @@ export default function FAQSection() {
 
         <div className="mt-10 text-center">
           <a
-            href={CONTACT.whatsappHref}
+            href={LIVE_TRIAL_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick()}
-            className="inline-flex items-center gap-2 rounded-full bg-[#1A1A1A] hover:bg-[#2E2A26] text-[#FAF8F5] font-semibold text-sm px-6 py-3 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-[#0E1A12] font-semibold text-sm px-6 py-3 transition-colors shadow-sm"
           >
-            <MessageCircle className="w-4 h-4 text-[#25D366]" />
-            <span>Still have a question? Ask on WhatsApp</span>
+            <MessageCircle className="w-4 h-4 shrink-0" />
+            <span>Book Your Trial on WhatsApp</span>
           </a>
         </div>
       </div>

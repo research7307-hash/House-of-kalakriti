@@ -1,5 +1,10 @@
 import { MessageCircle, Phone } from 'lucide-react';
-import { CONTACT, trackCallClick, trackWhatsAppClick } from '../data/siteData';
+import {
+  CONTACT,
+  LIVE_TRIAL_WHATSAPP_URL,
+  trackCallClick,
+  trackWhatsAppClick,
+} from '../data/siteData';
 import { YoutubeIcon } from './SocialIcons';
 
 export default function FloatingDocks() {
@@ -24,17 +29,17 @@ export default function FloatingDocks() {
         </a>
 
         <a
-          href={CONTACT.whatsappHref}
+          href={LIVE_TRIAL_WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackWhatsAppClick()}
-          title="Chat on WhatsApp"
-          aria-label="Message on WhatsApp"
+          title="Book Your Trial on WhatsApp"
+          aria-label="Book Your Trial on WhatsApp"
           className="group relative h-11 w-11 rounded-full bg-[#25D366] text-[#121212] hover:bg-[#2be06f] flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105"
         >
           <MessageCircle className="w-5 h-5" />
           <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-13 whitespace-nowrap rounded-md bg-[#1A1A1A] border border-white/15 px-2.5 py-1 text-xs text-[#FAF8F5] shadow-md">
-            WhatsApp
+            Book Your Trial
           </span>
         </a>
 
@@ -53,42 +58,44 @@ export default function FloatingDocks() {
         </a>
       </div>
 
-      {/* Mobile Bottom Dock: Call -> WhatsApp -> YouTube */}
+      {/* Mobile Bottom Dock: Call -> Book Your Trial (WhatsApp) -> YouTube */}
       <nav
-        className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-[#181818]/95 backdrop-blur-md border border-white/15 shadow-2xl px-2 py-2 flex items-center justify-around"
+        className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#141413]/92 backdrop-blur-md border border-white/15 shadow-2xl px-2 py-2 flex items-center justify-between gap-1.5"
         aria-label="Mobile Quick Actions"
       >
         <a
           href={CONTACT.phoneHref}
           onClick={() => trackCallClick()}
-          className="flex flex-col items-center gap-1 px-3 py-1 text-[#3B82F6]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-3.5 py-2 text-xs shadow-sm transition-colors shrink-0"
           aria-label="Call"
         >
-          <Phone className="w-5 h-5" />
-          <span className="text-[10px] font-medium text-[#FAF8F5]">Call</span>
+          <Phone className="w-3.5 h-3.5 shrink-0" />
+          <span>Call</span>
         </a>
 
         <a
-          href={CONTACT.whatsappHref}
+          href={LIVE_TRIAL_WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackWhatsAppClick()}
-          className="flex flex-col items-center gap-1 px-3 py-1 text-[#25D366]"
-          aria-label="WhatsApp"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-[#0E1A12] font-bold px-3.5 py-2 text-xs shadow-md transition-colors whitespace-nowrap"
+          aria-label="Book Your Trial on WhatsApp"
         >
-          <MessageCircle className="w-5 h-5" />
-          <span className="text-[10px] font-medium text-[#FAF8F5]">WhatsApp</span>
+          <MessageCircle className="w-4 h-4 shrink-0" />
+          <span>Book Your Trial</span>
         </a>
 
         <a
           href={CONTACT.youtubeHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center gap-1 px-3 py-1"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#EF4444]/18 hover:bg-[#EF4444]/28 border border-[#EF4444]/45 px-3 py-2 text-xs font-medium text-[#FAF8F5] transition-colors shrink-0"
           aria-label="YouTube"
         >
-          <YoutubeIcon className="w-5 h-5" />
-          <span className="text-[10px] font-medium text-[#E6DFD5]">YouTube</span>
+          <span className="h-4 w-4 rounded-full bg-[#EF4444] flex items-center justify-center shrink-0">
+            <YoutubeIcon className="w-2.5 h-2.5" />
+          </span>
+          <span>YouTube</span>
         </a>
       </nav>
     </>

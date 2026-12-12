@@ -1,135 +1,97 @@
-import { ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { CONTACT, NAV_LINKS, trackCallClick, trackWhatsAppClick } from '../data/siteData';
+import { useEffect, useState } from 'react';
+import { MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
+import {
+  CONTACT,
+  LIVE_TRIAL_WHATSAPP_URL,
+  NAV_LINKS,
+  trackCallClick,
+  trackWhatsAppClick,
+} from '../data/siteData';
 import { YoutubeIcon } from './SocialIcons';
+import TrialBookingForm from './TrialBookingForm';
+import { SMOKED_FORM, SMOKED_GLASS_STYLE } from './trialFormClasses';
 
-export default function LocationFooter({ onOpenTrial }) {
+export default function LocationFooter() {
+  const [legalDoc, setLegalDoc] = useState(null);
+
+  useEffect(() => {
+    if (!legalDoc) return undefined;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setLegalDoc(null);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [legalDoc]);
+
   return (
     <footer
       id="contact"
       className="bg-[#121212] text-[#FAF8F5] pt-20 pb-28 md:pb-12 px-6 sm:px-10 lg:px-16 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Location & Direct Contact */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pb-16 border-b border-white/10">
-          {/* Contact Details Panel (7/12 width) */}
+        {/* Two-Column Contact + Inline Smoked-Glass Trial Booking Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-16 border-b border-white/10">
+          {/* Left Column: Direct Call, WhatsApp & YouTube */}
           <div className="lg:col-span-7 rounded-2xl bg-[#191919] border border-white/10 p-7 sm:p-9 flex flex-col justify-between">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B27]">
-                Studio Base &amp; Service Area
+                START YOUR DANCE JOURNEY
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F5] mt-2">
-                Visit or Book a Home Coach
+                Book Your Live Online Trial
               </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#D6CFC5] leading-relaxed max-w-xl">
+                Have a question or want to pick your slot right away? Call or message us directly on WhatsApp—we&rsquo;ll help you get started from the comfort of home.
+              </p>
 
-              <div className="mt-6 flex items-start gap-3.5">
-                <span className="h-10 w-10 rounded-full bg-[#C59B27]/15 border border-[#C59B27]/35 flex items-center justify-center text-[#C59B27] shrink-0 mt-0.5">
-                  <MapPin className="w-5 h-5" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-wider text-[#FAF8F5]">
-                    Greater Noida Studio Address
-                  </p>
-                  <p className="text-sm sm:text-base text-[#D6CFC5] mt-1">
-                    {CONTACT.address}
-                  </p>
-                  <a
-                    href={CONTACT.mapsQuery}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C59B27] hover:text-[#E3BE52] mt-2 transition-colors"
-                  >
-                    <span>Open in Google Maps</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href={CONTACT.phoneHref}
                   onClick={() => trackCallClick()}
-                  className="flex items-center justify-between rounded-xl bg-[#121212] border border-white/10 hover:border-[#3B82F6]/60 px-4 py-3.5 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full w-fit px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm transition-colors shadow-sm"
                 >
-                  <span className="flex items-center gap-3 text-sm font-medium text-[#FAF8F5]">
-                    <Phone className="w-4 h-4 text-[#3B82F6]" />
-                    <span>Call Direct</span>
-                  </span>
-                  <span className="text-sm font-semibold text-[#60A5FA]">{CONTACT.phoneDisplay}</span>
+                  <Phone className="w-4 h-4 shrink-0" />
+                  <span>Call Us</span>
                 </a>
 
                 <a
-                  href={CONTACT.whatsappHref}
+                  href={LIVE_TRIAL_WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick()}
-                  className="flex items-center justify-between rounded-xl bg-[#121212] border border-white/10 hover:border-[#25D366]/60 px-4 py-3.5 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full w-fit px-5 py-2.5 bg-[#25D366] hover:bg-[#20BD5A] text-[#0E1A12] font-semibold text-sm transition-colors shadow-sm"
                 >
-                  <span className="flex items-center gap-3 text-sm font-medium text-[#FAF8F5]">
-                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                    <span>WhatsApp</span>
-                  </span>
-                  <span className="text-sm font-semibold text-[#25D366]">{CONTACT.whatsappDisplay}</span>
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp Us</span>
                 </a>
-              </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href={CONTACT.youtubeHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 hover:border-[#FF0000]/70 px-4 py-2 text-xs font-medium text-[#E6DFD5] hover:text-[#FAF8F5] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full w-fit px-[18px] py-2.5 bg-[rgba(220,38,38,0.14)] hover:bg-[rgba(220,38,38,0.24)] border border-[rgba(239,68,68,0.35)] hover:border-[rgba(239,68,68,0.6)] text-sm font-medium text-[#FAF8F5] transition-colors"
                 >
-                  <YoutubeIcon className="w-4 h-4" />
+                  <YoutubeIcon className="w-4 h-4 shrink-0" />
                   <span>{CONTACT.youtubeHandle}</span>
                 </a>
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => onOpenTrial()}
-              className="mt-7 w-full sm:w-auto sm:px-8 rounded-full bg-[#C59B27] hover:bg-[#D4AB37] text-[#121212] font-semibold text-sm py-3.5 transition-colors cursor-pointer self-start"
-            >
-              Book a Free Trial
-            </button>
           </div>
 
-          {/* Sleek Compact Embedded Google Map (5/12 width) */}
-          <div className="lg:col-span-5 rounded-2xl border border-white/12 bg-[#191919] p-4 sm:p-5 flex flex-col gap-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C59B27]">
-                  Map &amp; Coverage
-                </span>
-                <p className="text-sm font-medium text-[#FAF8F5] mt-0.5">
-                  Beta 1, Greater Noida
-                </p>
-              </div>
-              <a
-                href={CONTACT.mapsQuery}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-white/15 hover:border-[#C59B27] px-3 py-1 text-[11px] font-medium text-[#E6DFD5] hover:text-[#C59B27] transition-colors"
-              >
-                <span>Directions</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
+          {/* Right Column: Matching Smoked-Glass Inline Trial Form */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div style={SMOKED_GLASS_STYLE} className={`max-w-[380px] ${SMOKED_FORM.container}`}>
+              <span className={SMOKED_FORM.eyebrow}>HOUSE OF KALAKRITI</span>
+              <h3 className={SMOKED_FORM.title}>Book Your Trial</h3>
 
-            <div className="rounded-xl overflow-hidden border border-white/10 h-56 sm:h-60 bg-[#121212]">
-              <iframe
-                title="House of Kalakriti Location — 238, Block E, Beta 1, Greater Noida"
-                src={CONTACT.mapsEmbedSrc}
-                className="w-full h-full border-0 grayscale-[25%] contrast-[1.06] brightness-[0.94]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
+              <TrialBookingForm
+                idPrefix="footer-trial"
+                cityPlaceholder="e.g., Delhi, Noida, Gurgaon"
+                styleLabel="Dance Style"
+                styleLineLabel="Dance Style"
+                submitLabel="Book Your Trial on WhatsApp"
               />
             </div>
-
-            <p className="text-xs text-[#A9A299] leading-relaxed">
-              Private home visits across Greater Noida sectors (Beta, Alpha, Gamma, Delta, Omega &amp; nearby) plus live personal online classes worldwide.
-            </p>
           </div>
         </div>
 
@@ -144,7 +106,7 @@ export default function LocationFooter({ onOpenTrial }) {
               className="h-16 w-auto object-contain mix-blend-lighten mb-3"
             />
             <p className="text-[#A9A299] leading-relaxed">
-              Personal home and online dance coaching crafted around your rhythm, comfort, and stage goals.
+              Live online dance classes crafted around your rhythm, comfort, and personal pace.
             </p>
           </div>
 
@@ -165,19 +127,18 @@ export default function LocationFooter({ onOpenTrial }) {
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B27] mb-3">
-              Class Formats
+              CLASS FORMATS
             </h3>
             <ul className="space-y-2.5 text-[#D6CFC5]">
-              <li>Personal Home Coaching — Greater Noida</li>
-              <li>Live Private Online Sessions — Worldwide</li>
-              <li>Custom Wedding &amp; Sangeet Coaching</li>
-              <li>10 Signature Dance Disciplines</li>
+              <li>Live Online Personal Coaching</li>
+              <li>Kids &amp; Beginners Track</li>
+              <li>Women&rsquo;s Dance &amp; Fitness</li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B27] mb-3">
-              Direct Connect
+              DIRECT CONNECT
             </h3>
             <ul className="space-y-2.5 text-[#D6CFC5]">
               <li>
@@ -186,18 +147,18 @@ export default function LocationFooter({ onOpenTrial }) {
                   onClick={() => trackCallClick()}
                   className="hover:text-[#C59B27] transition-colors"
                 >
-                  Call: {CONTACT.phoneDisplay}
+                  Call: Call Us
                 </a>
               </li>
               <li>
                 <a
-                  href={CONTACT.whatsappHref}
+                  href={LIVE_TRIAL_WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick()}
                   className="hover:text-[#C59B27] transition-colors"
                 >
-                  WhatsApp: {CONTACT.whatsappDisplay}
+                  WhatsApp: WhatsApp Us
                 </a>
               </li>
               <li>
@@ -216,9 +177,108 @@ export default function LocationFooter({ onOpenTrial }) {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#918A80]">
           <p>&copy; {new Date().getFullYear()} House of Kalakriti. All rights reserved.</p>
-          <p>238, Block E, Beta 1, Greater Noida &bull; Home Visits &amp; Live Online</p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => setLegalDoc('privacy')}
+              className="hover:text-[#C59B27] transition-colors cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <span className="text-white/20" aria-hidden="true">&bull;</span>
+            <button
+              type="button"
+              onClick={() => setLegalDoc('terms')}
+              className="hover:text-[#C59B27] transition-colors cursor-pointer"
+            >
+              Terms &amp; Conditions
+            </button>
+            <span className="hidden sm:inline text-white/20" aria-hidden="true">&bull;</span>
+            <span className="hidden sm:inline">Live Online Dance Classes &bull; Zoom &amp; Google Meet</span>
+          </div>
         </div>
       </div>
+
+      {legalDoc && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-modal-title"
+          onClick={() => setLegalDoc(null)}
+        >
+          <div
+            style={SMOKED_GLASS_STYLE}
+            className={`max-w-md animate-modal-enter ${SMOKED_FORM.container}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setLegalDoc(null)}
+              aria-label="Close legal information modal"
+              className="absolute top-4 right-4 h-7 w-7 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[#F8F5EE] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+
+            <div className="flex items-center gap-2 pr-8">
+              <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0" />
+              <span className={SMOKED_FORM.eyebrow}>HOUSE OF KALAKRITI</span>
+            </div>
+
+            <div className="mt-3 flex items-center gap-2 border-b border-white/10 pb-3">
+              <button
+                type="button"
+                onClick={() => setLegalDoc('privacy')}
+                className={`rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  legalDoc === 'privacy'
+                    ? 'bg-[#D4AF37]/20 border border-[#D4AF37]/45 text-[#F8F5EE]'
+                    : 'text-white/65 hover:text-white border border-transparent'
+                }`}
+              >
+                Privacy Policy
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalDoc('terms')}
+                className={`rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  legalDoc === 'terms'
+                    ? 'bg-[#D4AF37]/20 border border-[#D4AF37]/45 text-[#F8F5EE]'
+                    : 'text-white/65 hover:text-white border border-transparent'
+                }`}
+              >
+                Terms &amp; Conditions
+              </button>
+            </div>
+
+            {legalDoc === 'privacy' ? (
+              <div className="mt-4 space-y-3 text-xs sm:text-sm text-[#D6CFC5] leading-relaxed">
+                <h3 id="legal-modal-title" className="font-serif text-xl font-semibold text-[#F8F5EE]">
+                  Privacy Policy
+                </h3>
+                <p>
+                  Details you enter in our trial forms (Name, City, and Dance Preference) are used solely to open your direct WhatsApp enquiry and help schedule your live online dance trial session.
+                </p>
+                <p>
+                  We never sell, rent, or share your contact details with third parties. Standard anonymized analytics and conversion measurement tags may be used only to understand enquiry clicks.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-4 space-y-3 text-xs sm:text-sm text-[#D6CFC5] leading-relaxed">
+                <h3 id="legal-modal-title" className="font-serif text-xl font-semibold text-[#F8F5EE]">
+                  Terms &amp; Conditions
+                </h3>
+                <p>
+                  All live online dance sessions are conducted via Zoom or Google Meet, with trial slots and batch timings confirmed directly with Anshika on WhatsApp.
+                </p>
+                <p>
+                  Students should ensure a safe, clear practice space and comfortable footwear/clothing suited to their pace and fitness level. Schedule changes can be requested directly on WhatsApp in advance.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </footer>
   );
 }
