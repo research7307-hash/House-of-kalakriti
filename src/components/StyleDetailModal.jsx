@@ -20,34 +20,40 @@ export default function StyleDetailModal({ style, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#11100E]/82 backdrop-blur-sm overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="style-detail-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl rounded-2xl bg-[#FAF8F5] text-[#1A1A1A] overflow-hidden shadow-2xl border border-[#C59B27]/35 my-auto animate-modal-enter"
+        className="relative w-full max-w-2xl rounded-2xl bg-[#FAF8F5] text-[#1A1A1A] overflow-hidden shadow-[0_24px_64px_rgba(17,16,14,0.65)] border border-[#C59B27]/35 my-auto animate-modal-enter"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label={`Close ${style.title} details`}
-          className="absolute top-4 right-4 z-10 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-10 h-9 w-9 rounded-full bg-[#11100E]/85 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Large Style Image */}
-        <div className="relative h-56 sm:h-72 bg-[#1A1A1A] overflow-hidden">
+        <div className="relative h-56 sm:h-72 bg-[#181613] overflow-hidden">
           <img
             src={style.image}
             alt={style.title}
             decoding="async"
             className={`w-full h-full object-cover ${style.imageClass || 'object-center'}`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/25 to-transparent" />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(17,16,14,0) 0%, rgba(17,16,14,0.14) 38%, rgba(17,16,14,0.45) 66%, rgba(17,16,14,0.78) 84%, rgba(17,16,14,0.94) 100%)',
+            }}
+          />
           <div className="absolute bottom-5 left-6 right-12">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E3BE52]">
               Live Online Personal Coaching
@@ -105,7 +111,7 @@ export default function StyleDetailModal({ style, onClose }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick()}
-              className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1E9E52] hover:bg-[#198947] text-white font-semibold text-sm sm:text-base py-3.5 px-6 transition-colors shadow-md"
+              className="btn-whatsapp-green w-full inline-flex items-center justify-center gap-2.5 rounded-full text-sm sm:text-base py-3.5 px-6"
             >
               <MessageCircle className="w-5 h-5 shrink-0" />
               <span>Book Your Trial — {style.title}</span>

@@ -26,13 +26,13 @@ export default function LocationFooter() {
   return (
     <footer
       id="contact"
-      className="bg-[#121212] text-[#FAF8F5] pt-20 pb-28 md:pb-12 px-6 sm:px-10 lg:px-16 border-t border-white/10"
+      className="bg-[#11100E] text-[#FAF8F5] pt-20 pb-28 md:pb-12 px-6 sm:px-10 lg:px-16 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto">
         {/* Two-Column Contact + Inline Smoked-Glass Trial Booking Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-16 border-b border-white/10">
           {/* Left Column: Direct Call, WhatsApp & YouTube */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#191919] border border-white/10 p-7 sm:p-9 flex flex-col justify-between">
+          <div className="lg:col-span-7 rounded-2xl bg-[#181613] border border-white/10 p-7 sm:p-9 flex flex-col justify-between">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B27]">
                 START YOUR DANCE JOURNEY
@@ -48,7 +48,7 @@ export default function LocationFooter() {
                 <a
                   href={CONTACT.phoneHref}
                   onClick={() => trackCallClick()}
-                  className="inline-flex items-center gap-2 rounded-full w-fit px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm transition-colors shadow-sm"
+                  className="btn-call-blue inline-flex items-center gap-2 rounded-full w-fit px-5 py-2.5 text-sm"
                 >
                   <Phone className="w-4 h-4 shrink-0" />
                   <span>Call Us</span>
@@ -59,7 +59,7 @@ export default function LocationFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick()}
-                  className="inline-flex items-center gap-2 rounded-full w-fit px-5 py-2.5 bg-[#25D366] hover:bg-[#20BD5A] text-[#0E1A12] font-semibold text-sm transition-colors shadow-sm"
+                  className="btn-whatsapp-green inline-flex items-center gap-2 rounded-full w-fit px-5 py-2.5 text-sm"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>WhatsApp Us</span>
@@ -69,7 +69,7 @@ export default function LocationFooter() {
                   href={CONTACT.youtubeHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full w-fit px-[18px] py-2.5 bg-[rgba(220,38,38,0.14)] hover:bg-[rgba(220,38,38,0.24)] border border-[rgba(239,68,68,0.35)] hover:border-[rgba(239,68,68,0.6)] text-sm font-medium text-[#FAF8F5] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full w-fit px-[18px] py-2.5 bg-[rgba(220,38,38,0.14)] hover:bg-[rgba(220,38,38,0.24)] border border-[rgba(239,68,68,0.35)] hover:border-[rgba(239,68,68,0.6)] text-sm font-medium text-[#FAF8F5] transition-colors whitespace-nowrap"
                 >
                   <YoutubeIcon className="w-4 h-4 shrink-0" />
                   <span>{CONTACT.youtubeHandle}</span>
@@ -225,7 +225,7 @@ export default function LocationFooter() {
 
       {legalDoc && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#11100E]/80 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="legal-modal-title"

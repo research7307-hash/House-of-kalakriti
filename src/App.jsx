@@ -23,7 +23,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#121212] text-[#FAF8F5]">
+    <div className="min-h-screen bg-[#11100E] text-[#FAF8F5]">
       <Navbar />
       <FloatingDocks />
 

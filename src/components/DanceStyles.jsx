@@ -3,9 +3,9 @@ import { DANCE_STYLES, getStyleEnquiryWhatsAppUrl, trackWhatsAppClick } from '..
 
 export default function DanceStyles({ onSelectStyle }) {
   return (
-    <section id="styles" className="bg-[#121212] text-[#FAF8F5] py-20 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <section id="styles" className="bg-[#11100E] text-[#FAF8F5] py-20 sm:py-24 px-6 sm:px-10 lg:px-16">
       <div className="max-w-7xl mx-auto">
-        <div className="max-w-2xl mb-12 sm:mb-14 px-2 sm:px-0">
+        <div className="max-w-2xl mb-12 sm:mb-14">
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B27]">
             Live Online Disciplines
           </span>
@@ -21,15 +21,15 @@ export default function DanceStyles({ onSelectStyle }) {
           {DANCE_STYLES.map((style) => (
             <article
               key={style.id}
-              className="group w-[calc(50%-0.4375rem)] lg:w-[calc(33.333%-0.85rem)] rounded-2xl overflow-hidden bg-[#191919] border border-white/10 hover:border-[#C59B27]/55 transition-all duration-300 flex flex-col justify-between"
+              className="group w-[calc(50%-0.4375rem)] lg:w-[calc(33.333%-0.85rem)] rounded-2xl overflow-hidden bg-[#181613] hover:bg-[#211E1A] border border-white/10 hover:border-[#C59B27]/55 transition-[background-color,border-color] duration-300 flex flex-col justify-between"
             >
               {/* Action 1: Click card image/title/body to open editorial Style Detail Modal */}
               <button
                 type="button"
                 onClick={() => onSelectStyle(style)}
-                className="text-left flex-1 flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27]"
+                className="text-left flex-1 flex flex-col cursor-pointer focus-visible:ring-2 focus-visible:ring-[#E6C767] rounded-t-2xl"
               >
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#222222]">
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#211E1A]">
                   <img
                     src={style.image}
                     alt={style.title}
@@ -39,8 +39,14 @@ export default function DanceStyles({ onSelectStyle }) {
                       style.imageClass || 'object-center'
                     } group-hover:scale-105 transition-transform duration-500`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#191919] via-transparent to-transparent opacity-80" />
-                  <span className="hidden sm:inline-flex opacity-0 group-hover:opacity-100 transition-opacity absolute top-3 right-3 rounded-full bg-[#121212]/85 border border-[#C59B27]/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#E3BE52]">
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(24,22,19,0) 0%, rgba(24,22,19,0.14) 48%, rgba(24,22,19,0.52) 78%, rgba(24,22,19,0.92) 100%)',
+                    }}
+                  />
+                  <span className="hidden sm:inline-flex opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute top-3 right-3 rounded-full bg-[#11100E]/88 border border-[#C59B27]/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#E3BE52]">
                     View Details
                   </span>
                 </div>

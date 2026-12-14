@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[calc(100vh-4.5rem)] flex items-center overflow-hidden bg-[#121212]"
+      className="hero-viewport relative flex items-center overflow-hidden bg-[#11100E]"
     >
       {/* High-res Poster Fallback Always Ready Beneath Video */}
       <img
@@ -34,18 +34,25 @@ export default function Hero() {
         <source src="/hero-dance.mp4" type="video/mp4" />
       </video>
 
-      {/* Strong Left-to-Right Dark Gradient Overlay */}
+      {/* Multi-Stop Eased Left-to-Right Scrim (Seamless Dissolve into #11100E) */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(90deg, rgba(18,18,18,0.96) 0%, rgba(18,18,18,0.85) 45%, rgba(18,18,18,0.38) 100%)',
+            'linear-gradient(90deg, rgba(17,16,14,0.97) 0%, rgba(17,16,14,0.92) 22%, rgba(17,16,14,0.82) 38%, rgba(17,16,14,0.62) 54%, rgba(17,16,14,0.40) 72%, rgba(17,16,14,0.24) 88%, rgba(17,16,14,0.16) 100%)',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-[#121212]/40" />
+      {/* Multi-Stop Eased Top & Bottom Vignette */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(17,16,14,0.48) 0%, rgba(17,16,14,0.18) 18%, rgba(17,16,14,0) 38%, rgba(17,16,14,0) 64%, rgba(17,16,14,0.28) 78%, rgba(17,16,14,0.68) 90%, rgba(17,16,14,1) 100%)',
+        }}
+      />
 
       {/* Left-Aligned Hero Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-28">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
         <div className="max-w-2xl text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#C59B27]/45 bg-[#C59B27]/12 px-4 py-1.5 mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#C59B27] shrink-0" />
@@ -62,13 +69,13 @@ export default function Hero() {
             Live online dance classes with personal attention at your own pace for kids, beginners, women, and all age groups.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4">
             <a
               href={LIVE_TRIAL_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick()}
-              className="btn-champagne-gold inline-flex items-center justify-center gap-2 rounded-full text-sm sm:text-base px-7 py-3.5 shadow-lg"
+              className="btn-champagne-gold inline-flex items-center justify-center gap-2 rounded-full text-sm sm:text-base px-6 sm:px-7 py-3.5"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>Book Your Trial</span>
@@ -76,10 +83,10 @@ export default function Hero() {
 
             <a
               href="#styles"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1C1C1C]/85 hover:bg-[#C59B27] border border-[#C59B27]/65 hover:border-[#C59B27] text-[#FAF8F5] hover:text-[#121212] font-semibold text-sm sm:text-base px-7 py-3.5 transition-all duration-200 shadow-lg"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#181613]/90 hover:bg-[#211E1A] border border-[#C59B27]/55 hover:border-[#E6C767] text-[#FAF8F5] hover:text-[#F3E5AB] font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 whitespace-nowrap shadow-[0_6px_20px_rgba(17,16,14,0.45)] hover:shadow-[0_8px_22px_rgba(212,175,55,0.18)] transition-[background-color,border-color,color,box-shadow] duration-200"
             >
               <span>Explore Dance Styles</span>
-              <ArrowDownRight className="w-4 h-4" />
+              <ArrowDownRight className="w-4 h-4 shrink-0" />
             </a>
           </div>
 

@@ -15,7 +15,7 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="bg-[#121212] text-[#FAF8F5] py-20 sm:py-24 px-6 sm:px-10 lg:px-16 border-t border-white/10"
+      className="bg-[#11100E] text-[#FAF8F5] py-20 sm:py-24 px-6 sm:px-10 lg:px-16 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-12 sm:mb-14">
@@ -37,7 +37,7 @@ export default function HowItWorksSection() {
             return (
               <article
                 key={item.id}
-                className="rounded-2xl bg-[#181818] border border-[#2A2A2A] hover:border-[#C59B27]/50 p-7 sm:p-8 flex flex-col justify-between transition-colors"
+                className="rounded-2xl bg-[#181613] hover:bg-[#211E1A] border border-white/10 hover:border-[#C59B27]/50 p-7 sm:p-8 flex flex-col justify-between transition-[background-color,border-color] duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-6">
@@ -68,7 +68,7 @@ export default function HowItWorksSection() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick()}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-[#0E1A12] font-semibold text-sm sm:text-base px-7 py-3.5 transition-colors shadow-lg"
+            className="btn-whatsapp-green inline-flex items-center justify-center gap-2 rounded-full text-sm sm:text-base px-7 py-3.5"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>Book Your Trial</span>

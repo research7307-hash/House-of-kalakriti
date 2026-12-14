@@ -183,14 +183,14 @@ export default function AboutProofs() {
   return (
     <section
       id="about"
-      className="bg-[#121212] text-[#FAF8F5] py-20 sm:py-24 px-6 sm:px-10 lg:px-16 border-t border-white/10"
+      className="bg-[#11100E] text-[#FAF8F5] py-20 sm:py-24 px-6 sm:px-10 lg:px-16 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto">
         {/* Two-Column Instructor Introduction */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Portrait Column */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden border border-[#C59B27]/35 bg-[#1B1B1B] aspect-[4/5] max-w-md mx-auto lg:mx-0 shadow-2xl">
+            <div className="relative rounded-2xl overflow-hidden border border-[#C59B27]/35 bg-[#181613] aspect-[4/5] max-w-md mx-auto lg:mx-0 shadow-[0_24px_56px_rgba(17,16,14,0.75)]">
               {!coachUnavailable ? (
                 <img
                   src={coachSrc}
@@ -207,7 +207,7 @@ export default function AboutProofs() {
                   className="w-full h-full object-cover object-top"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-[#181818] text-center p-8">
+                <div className="w-full h-full flex flex-col items-center justify-center bg-[#181613] text-center p-8">
                   <span className="h-20 w-20 rounded-full border border-[#C59B27]/50 flex items-center justify-center font-serif text-3xl text-[#C59B27]">
                     A
                   </span>
@@ -216,7 +216,13 @@ export default function AboutProofs() {
                   </p>
                 </div>
               )}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-transparent p-6">
+              <div
+                className="absolute inset-x-0 bottom-0 p-6 pt-16"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(17,16,14,0) 0%, rgba(17,16,14,0.22) 26%, rgba(17,16,14,0.56) 52%, rgba(17,16,14,0.82) 76%, rgba(17,16,14,0.96) 100%)',
+                }}
+              >
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C59B27]">
                   Founder &amp; Lead Coach
                 </span>
@@ -245,7 +251,7 @@ export default function AboutProofs() {
 
             {/* Trust Pillars */}
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-xl bg-[#1A1A1A] border border-white/10 p-4">
+              <div className="rounded-xl bg-[#181613] hover:bg-[#211E1A] border border-white/10 p-4 transition-colors">
                 <Award className="w-5 h-5 text-[#C59B27] mb-2" />
                 <p className="text-sm font-semibold text-[#FAF8F5]">
                   NTPC Workshops (2024 &amp; 2026)
@@ -254,7 +260,7 @@ export default function AboutProofs() {
                   Singrauli &amp; Faridabad &bull; Led 60-kid stage event
                 </p>
               </div>
-              <div className="rounded-xl bg-[#1A1A1A] border border-white/10 p-4">
+              <div className="rounded-xl bg-[#181613] hover:bg-[#211E1A] border border-white/10 p-4 transition-colors">
                 <Home className="w-5 h-5 text-[#B85D3B] mb-2" />
                 <p className="text-sm font-semibold text-[#FAF8F5]">
                   Live Online Personal Coaching
@@ -263,7 +269,7 @@ export default function AboutProofs() {
                   Interactive Zoom &amp; Meet sessions at your pace
                 </p>
               </div>
-              <div className="rounded-xl bg-[#1A1A1A] border border-white/10 p-4">
+              <div className="rounded-xl bg-[#181613] hover:bg-[#211E1A] border border-white/10 p-4 transition-colors">
                 <Sparkles className="w-5 h-5 text-[#C59B27] mb-2" />
                 <p className="text-sm font-semibold text-[#FAF8F5]">
                   Kids, Beginners &amp; All Ages
@@ -280,7 +286,7 @@ export default function AboutProofs() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick()}
-                className="btn-champagne-gold inline-flex items-center gap-2 rounded-full text-sm px-7 py-3.5 shadow-lg"
+                className="btn-champagne-gold inline-flex items-center gap-2 rounded-full text-sm px-7 py-3.5"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Book Your Trial</span>
@@ -309,7 +315,7 @@ export default function AboutProofs() {
             {/* CARD 1 (Left): Certificates & Stage Photos Auto-Gliding Slideshow */}
             {activePhoto && (
               <div
-                className="rounded-2xl bg-[#191919] border border-white/12 overflow-hidden flex flex-col shadow-xl"
+                className="rounded-2xl bg-[#181613] border border-white/12 overflow-hidden flex flex-col shadow-[0_18px_48px_rgba(17,16,14,0.6)]"
                 onMouseEnter={() => setIsPhotoPaused(true)}
                 onMouseLeave={() => setIsPhotoPaused(false)}
                 onTouchStart={(e) => {
@@ -331,7 +337,7 @@ export default function AboutProofs() {
                 }}
               >
                 {/* Card Header */}
-                <div className="px-4 sm:px-5 py-3 bg-[#151515] border-b border-white/10 flex items-center justify-between gap-3">
+                <div className="px-4 sm:px-5 py-3 bg-[#11100E]/55 border-b border-white/10 flex items-center justify-between gap-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E3BE52]">
                     WORKSHOPS &amp; STAGE MOMENTS
                   </span>
@@ -341,7 +347,7 @@ export default function AboutProofs() {
                 </div>
 
                 {/* Sliding Photo Track (Right-to-Left Smooth Glide) */}
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#0E0E0E]">
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#11100E]">
                   <div
                     className="flex h-full transition-transform duration-500 ease-out"
                     style={{ transform: `translateX(-${photoIndex * 100}%)` }}
@@ -352,7 +358,7 @@ export default function AboutProofs() {
                         type="button"
                         onClick={() => openLightbox(item.originalIndex)}
                         aria-label={`Zoom ${item.title}`}
-                        className="group relative w-full h-full shrink-0 cursor-zoom-in focus:outline-none"
+                        className="group relative w-full h-full shrink-0 cursor-zoom-in"
                       >
                         <img
                           src={item.src}
@@ -363,8 +369,14 @@ export default function AboutProofs() {
                             item.imageClass || 'object-center'
                           } group-hover:scale-[1.03] transition-transform duration-500`}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
-                        <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212]/85 border border-[#C59B27]/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#FAF8F5] shadow-md">
+                        <div
+                          className="absolute inset-0 pointer-events-none"
+                          style={{
+                            background:
+                              'linear-gradient(180deg, rgba(17,16,14,0.16) 0%, rgba(17,16,14,0) 28%, rgba(17,16,14,0) 68%, rgba(17,16,14,0.48) 100%)',
+                          }}
+                        />
+                        <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#11100E]/88 border border-[#C59B27]/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#FAF8F5] shadow-md">
                           <ZoomIn className="w-3 h-3 text-[#E3BE52]" />
                           <span>Zoom</span>
                         </span>
@@ -382,7 +394,7 @@ export default function AboutProofs() {
                           prevPhoto();
                         }}
                         aria-label="Previous certificate or photo"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#11100E]/82 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
@@ -393,7 +405,7 @@ export default function AboutProofs() {
                           nextPhoto();
                         }}
                         aria-label="Next certificate or photo"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#11100E]/82 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
@@ -448,7 +460,7 @@ export default function AboutProofs() {
             {/* CARD 2 (Right): Live Workshops & Performance Clips Carousel */}
             {activeVideo && (
               <div
-                className="rounded-2xl bg-[#191919] border border-white/12 overflow-hidden flex flex-col shadow-xl"
+                className="rounded-2xl bg-[#181613] border border-white/12 overflow-hidden flex flex-col shadow-[0_18px_48px_rgba(17,16,14,0.6)]"
                 onMouseEnter={() => setIsVideoCardHovered(true)}
                 onMouseLeave={() => setIsVideoCardHovered(false)}
                 onTouchStart={(e) => {
@@ -469,7 +481,7 @@ export default function AboutProofs() {
                 data-hovered={isVideoCardHovered ? 'true' : 'false'}
               >
                 {/* Card Header */}
-                <div className="px-4 sm:px-5 py-3 bg-[#151515] border-b border-white/10 flex items-center justify-between gap-3">
+                <div className="px-4 sm:px-5 py-3 bg-[#11100E]/55 border-b border-white/10 flex items-center justify-between gap-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E3BE52]">
                     DANCE &amp; CLASS CLIPS
                   </span>
@@ -479,7 +491,7 @@ export default function AboutProofs() {
                 </div>
 
                 {/* Video Track */}
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#0E0E0E]">
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#11100E]">
                   <div
                     className="flex h-full transition-transform duration-500 ease-out"
                     style={{ transform: `translateX(-${videoIndex * 100}%)` }}
@@ -487,7 +499,7 @@ export default function AboutProofs() {
                     {videoProofs.map((clip, idx) => {
                       const isPlayingThis = inlinePlayingIndex === idx;
                       return (
-                        <div key={clip.id} className="relative w-full h-full shrink-0 bg-[#0A0A0A]">
+                        <div key={clip.id} className="relative w-full h-full shrink-0 bg-[#11100E]">
                           <video
                             ref={(el) => {
                               cardVideoRefs.current[idx] = el;
@@ -511,15 +523,15 @@ export default function AboutProofs() {
                               type="button"
                               onClick={() => handlePlayInlineVideo(idx)}
                               aria-label={`Play ${clip.title} with sound`}
-                              className="group absolute inset-0 bg-black/30 hover:bg-black/45 transition-colors flex items-center justify-center cursor-pointer focus:outline-none"
+                              className="group absolute inset-0 bg-[#11100E]/30 hover:bg-[#11100E]/45 transition-colors flex items-center justify-center cursor-pointer"
                             >
-                              <span className="h-14 w-14 rounded-full bg-[#121212]/85 border border-[#C59B27]/75 text-[#E3BE52] flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl">
+                              <span className="h-14 w-14 rounded-full bg-[#11100E]/88 border border-[#C59B27]/75 text-[#E3BE52] flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl">
                                 <Play className="w-6 h-6 fill-[#E3BE52] ml-0.5" />
                               </span>
                             </button>
                           )}
 
-                          <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212]/88 border border-[#C59B27]/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E3BE52] shadow-md">
+                          <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#11100E]/88 border border-[#C59B27]/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E3BE52] shadow-md">
                             <Play className="w-3 h-3 fill-[#E3BE52]" />
                             <span>STAGE CLIP</span>
                           </span>
@@ -531,7 +543,7 @@ export default function AboutProofs() {
                               openLightbox(clip.originalIndex);
                             }}
                             aria-label={`Open ${clip.title} in full view`}
-                            className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#121212]/85 hover:bg-[#C59B27] border border-white/20 text-[#FAF8F5] hover:text-[#121212] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer shadow-md"
+                            className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#11100E]/88 hover:bg-[#C59B27] border border-white/20 text-[#FAF8F5] hover:text-[#11100E] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer shadow-md"
                           >
                             <Maximize2 className="w-3 h-3" />
                             <span>Expand</span>
@@ -551,7 +563,7 @@ export default function AboutProofs() {
                           prevVideo();
                         }}
                         aria-label="Previous video clip"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#11100E]/82 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
@@ -562,7 +574,7 @@ export default function AboutProofs() {
                           nextVideo();
                         }}
                         aria-label="Next video clip"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#11100E]/82 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/20 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
@@ -623,7 +635,7 @@ export default function AboutProofs() {
       {/* Lightbox / Inspect Modal (Supports Both Zoomable Images & Interactive Videos) */}
       {activeProof && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#11100E]/92 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={activeProof.title}
@@ -633,11 +645,11 @@ export default function AboutProofs() {
           }}
         >
           <div
-            className="relative w-full max-w-4xl rounded-2xl bg-[#191919] border border-white/15 overflow-hidden shadow-2xl animate-modal-enter"
+            className="relative w-full max-w-4xl rounded-2xl bg-[#181613] border border-white/15 overflow-hidden shadow-[0_24px_64px_rgba(17,16,14,0.8)] animate-modal-enter"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Action Bar */}
-            <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#141414] border-b border-white/10">
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#11100E]/65 border-b border-white/10">
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C59B27]">
                 {activeProof.tag} &bull; {activeProofIndex + 1} / {PROOF_ITEMS.length}
               </span>
@@ -647,7 +659,7 @@ export default function AboutProofs() {
                   <button
                     type="button"
                     onClick={() => setIsZoomed((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/15 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
                   >
                     {isZoomed ? (
                       <>
@@ -670,7 +682,7 @@ export default function AboutProofs() {
                     setIsZoomed(false);
                   }}
                   aria-label="Close lightbox"
-                  className="h-8 w-8 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                  className="h-8 w-8 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -679,7 +691,7 @@ export default function AboutProofs() {
 
             {/* Media Viewport */}
             <div
-              className={`relative bg-[#0B0B0B] flex h-[58vh] sm:h-[66vh] overflow-auto ${
+              className={`relative bg-[#11100E] flex h-[58vh] sm:h-[66vh] overflow-auto ${
                 isZoomed && !activeIsVideo
                   ? 'items-start justify-start p-4'
                   : 'items-center justify-center'
@@ -719,7 +731,7 @@ export default function AboutProofs() {
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous item"
-                className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-[#11100E]/82 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -728,7 +740,7 @@ export default function AboutProofs() {
                 type="button"
                 onClick={goNext}
                 aria-label="Next item"
-                className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-[#121212]/80 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-[#11100E]/82 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -736,11 +748,11 @@ export default function AboutProofs() {
 
             {/* Quick Video Controls (when viewing a video proof) */}
             {activeIsVideo && (
-              <div className="px-4 sm:px-6 py-2.5 bg-[#151515] border-t border-white/10 flex flex-wrap items-center gap-2">
+              <div className="px-4 sm:px-6 py-2.5 bg-[#11100E]/65 border-t border-white/10 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={togglePlayPause}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/15 px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
                 >
                   {isVideoPlaying ? (
                     <>
@@ -758,7 +770,7 @@ export default function AboutProofs() {
                 <button
                   type="button"
                   onClick={toggleMute}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/15 px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
                 >
                   {isVideoMuted ? (
                     <>
@@ -776,7 +788,7 @@ export default function AboutProofs() {
                 <button
                   type="button"
                   onClick={replayVideo}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#121212] border border-white/15 px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/8 hover:bg-[#C59B27] text-[#FAF8F5] hover:text-[#11100E] border border-white/15 px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Replay</span>

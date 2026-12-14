@@ -45,7 +45,7 @@ export default function FAQSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                    className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] rounded-2xl"
+                    className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#E6C767] rounded-2xl"
                   >
                     <span className="font-serif text-lg sm:text-xl font-semibold text-[#1A1A1A] leading-snug">
                       {item.question}
@@ -79,7 +79,7 @@ export default function FAQSection() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick()}
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-[#0E1A12] font-semibold text-sm px-6 py-3 transition-colors shadow-sm"
+            className="btn-whatsapp-green inline-flex items-center gap-2 rounded-full text-sm px-6 py-3"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>Book Your Trial on WhatsApp</span>

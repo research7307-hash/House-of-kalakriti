@@ -72,18 +72,18 @@ export default function Navbar() {
     <header
       className="sticky top-0 z-40 w-full"
       style={{
-        background: 'rgba(14, 14, 13, 0.78)',
+        background: 'rgba(17, 16, 14, 0.82)',
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
         borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 h-18 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 h-18 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
         {/* Left: Brand Logo */}
         <a
           href="#top"
           onClick={() => handleNavClick('')}
-          className="flex items-center gap-3 group focus:outline-none py-1 min-w-0 shrink"
+          className="flex items-center gap-3 group rounded-lg py-1 min-w-0 shrink"
           aria-label="House of Kalakriti Home"
         >
           {!logoError ? (
@@ -98,7 +98,7 @@ export default function Navbar() {
             </>
           ) : (
             <div className="flex items-center gap-3">
-              <span className="h-10 w-10 rounded-full border border-[#C59B27]/70 bg-[#1A1A1A] flex items-center justify-center font-serif text-lg font-bold text-[#C59B27] shrink-0">
+              <span className="h-10 w-10 rounded-full border border-[#C59B27]/70 bg-[#181613] flex items-center justify-center font-serif text-lg font-bold text-[#C59B27] shrink-0">
                 HK
               </span>
               <div className="flex flex-col leading-none">
@@ -162,7 +162,7 @@ export default function Navbar() {
           <a
             href={CONTACT.phoneHref}
             onClick={() => trackCallClick()}
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 transition-colors shadow-sm whitespace-nowrap"
+            className="btn-call-blue inline-flex items-center gap-1.5 sm:gap-2 rounded-full text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5"
           >
             <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             <span>Call Us</span>
@@ -189,9 +189,9 @@ export default function Navbar() {
       >
         <div className="overflow-hidden">
           <div
-            className="px-5 py-5 space-y-4 border-t border-white/10"
+            className="px-6 py-5 space-y-4 border-t border-white/10"
             style={{
-              background: 'rgba(14, 14, 13, 0.92)',
+              background: 'rgba(17, 16, 14, 0.94)',
               backdropFilter: 'blur(16px)',
               WebkitBackdropFilter: 'blur(16px)',
             }}

@@ -1,11 +1,11 @@
 export const CONTACT = {
   brandName: 'HOUSE OF KALAKRITI',
   instructorName: 'Anshika',
-  phoneDisplay: '8957663306',
-  phoneHref: 'tel:+918957663306',
-  whatsappNumber: '918957663306',
-  whatsappDisplay: '8957663306',
-  whatsappHref: 'https://wa.me/918957663306',
+  phoneDisplay: '9334730782',
+  phoneHref: 'tel:+919334730782',
+  whatsappNumber: '919334730782',
+  whatsappDisplay: '9334730782',
+  whatsappHref: 'https://wa.me/919334730782',
   youtubeHref: 'https://youtube.com/@dancexanshika',
   youtubeHandle: '@dancexanshika',
 };
@@ -285,7 +285,7 @@ export const LEARNING_LEVELS = [
     title: 'Confidence & Presence',
     description:
       'Preparing for a showcase, cultural event, or solo reel? Polish custom routines and stage expressions step-by-step.',
-    cardBg: 'bg-[#1E1E1E]',
+    cardBg: 'bg-[#181613]',
     textColor: 'text-[#FAF8F5]',
     mutedColor: 'text-[#D6CFC5]',
     badgeClass: 'bg-[#C59B27]/15 text-[#E3BE52] border border-[#C59B27]/35',

@@ -114,7 +114,7 @@ function TestimonialCard({ item, className = '' }) {
           <Quote className="w-6 h-6 text-[#B85D3B]/45" />
         </div>
 
-        <p className="text-[15px] sm:text-base leading-relaxed text-[#2A2622]">
+        <p className="hanging-quote text-[15px] sm:text-base leading-relaxed text-[#2A2622]">
           &ldquo;{item.quote}&rdquo;
         </p>
       </div>
