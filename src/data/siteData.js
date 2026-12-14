@@ -48,7 +48,7 @@ export function sanitizeTrialField(value, maxLength = MAX_TRIAL_FIELD_LENGTH) {
 }
 
 export function getStyleEnquiryWhatsAppUrl(styleTitle) {
-  const text = `Hi House of Kalakriti! I'd like to book a live online ${styleTitle} trial class.`;
+  const text = `Hi House of Kalakriti! I'd like to book a live online trial class for ${styleTitle}.`;
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 

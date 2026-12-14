@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import AboutProofs from './components/AboutProofs';
 import DanceStyles from './components/DanceStyles';
 import FAQSection from './components/FAQSection';
@@ -10,41 +10,11 @@ import LocationFooter from './components/LocationFooter';
 import Navbar from './components/Navbar';
 import StyleDetailModal from './components/StyleDetailModal';
 import Testimonials from './components/Testimonials';
-import TrialModal from './components/TrialModal';
-import { TRIAL_STYLE_OPTIONS } from './data/siteData';
-
-const SESSION_MODAL_KEY = 'kalakriti_trial_modal_seen';
 
 export default function App() {
-  const [trialModalOpen, setTrialModalOpen] = useState(false);
   const [activeStyleDetail, setActiveStyleDetail] = useState(null);
 
-  // Auto-open compact WhatsApp trial modal 2.5 seconds after load (once per session)
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem(SESSION_MODAL_KEY)) return;
-    } catch {
-      // Ignore storage access restrictions
-    }
-
-    const timer = window.setTimeout(() => {
-      setTrialModalOpen(true);
-      try {
-        sessionStorage.setItem(SESSION_MODAL_KEY, '1');
-      } catch {
-        // Ignore storage access restrictions
-      }
-    }, 2500);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const closeTrialModal = useCallback(() => {
-    setTrialModalOpen(false);
-  }, []);
-
   const openStyleDetail = useCallback((styleObj) => {
-    setTrialModalOpen(false);
     setActiveStyleDetail(styleObj);
   }, []);
 
@@ -68,12 +38,6 @@ export default function App() {
       </main>
 
       <LocationFooter />
-
-      <TrialModal
-        isOpen={trialModalOpen}
-        selectedStyle={TRIAL_STYLE_OPTIONS[0]}
-        onClose={closeTrialModal}
-      />
 
       <StyleDetailModal
         style={activeStyleDetail}
