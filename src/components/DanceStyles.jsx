@@ -55,21 +55,23 @@ export default function DanceStyles({ onSelectStyle }) {
                 </div>
               </button>
 
-              {/* Action 2: Direct WhatsApp link */}
-              <div className="px-3.5 sm:px-5 pb-4 pt-2">
-                <a
-                  href={getStyleEnquiryWhatsAppUrl(style.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    trackWhatsAppClick();
-                  }}
-                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[rgba(248,245,238,0.85)] group-hover:text-[#E6C767] hover:text-[#E6C767] transition-colors duration-300"
-                >
-                  <span>BOOK YOUR TRIAL</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-[4px]" />
-                </a>
+              {/* Action 2: Direct WhatsApp Pill CTA */}
+              <div className="px-3.5 sm:px-5 pb-4 mt-auto">
+                <div className="pt-[14px] border-t border-[rgba(255,255,255,0.07)]">
+                  <a
+                    href={getStyleEnquiryWhatsAppUrl(style.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      trackWhatsAppClick();
+                    }}
+                    className="btn-style-trial"
+                  >
+                    <span>Book Your Trial</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-[3px]" />
+                  </a>
+                </div>
               </div>
             </article>
           ))}

@@ -130,9 +130,30 @@ export default function LocationFooter() {
               CLASS FORMATS
             </h3>
             <ul className="space-y-2.5 text-[#D6CFC5]">
-              <li>Live Online Personal Coaching</li>
-              <li>Kids &amp; Beginners Track</li>
-              <li>Women&rsquo;s Dance &amp; Fitness</li>
+              <li>
+                <a
+                  href="#how-it-works"
+                  className="inline-flex items-center gap-1.5 hover:text-[#C59B27] transition-colors"
+                >
+                  <span>Live Online Personal Coaching</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#levels"
+                  className="inline-flex items-center gap-1.5 hover:text-[#C59B27] transition-colors"
+                >
+                  <span>Kids &amp; Beginners Track</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#styles"
+                  className="inline-flex items-center gap-1.5 hover:text-[#C59B27] transition-colors"
+                >
+                  <span>Women&rsquo;s Dance &amp; Fitness</span>
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -140,14 +161,15 @@ export default function LocationFooter() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B27] mb-3">
               DIRECT CONNECT
             </h3>
-            <ul className="space-y-2.5 text-[#D6CFC5]">
+            <ul className="space-y-3">
               <li>
                 <a
                   href={CONTACT.phoneHref}
                   onClick={() => trackCallClick()}
-                  className="hover:text-[#C59B27] transition-colors"
+                  className="inline-flex items-center gap-2 underline underline-offset-4 decoration-white/22 hover:decoration-[#93C5FD]/60 text-[#60A5FA] hover:text-[#93C5FD] transition-all duration-200"
                 >
-                  Call: Call Us
+                  <Phone className="w-4 h-4 shrink-0" />
+                  <span>Call Us &#8599;</span>
                 </a>
               </li>
               <li>
@@ -156,9 +178,10 @@ export default function LocationFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick()}
-                  className="hover:text-[#C59B27] transition-colors"
+                  className="inline-flex items-center gap-2 underline underline-offset-4 decoration-white/22 hover:decoration-[#86EFAC]/60 text-[#4ADE80] hover:text-[#86EFAC] transition-all duration-200"
                 >
-                  WhatsApp: WhatsApp Us
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp Us &#8599;</span>
                 </a>
               </li>
               <li>
@@ -166,9 +189,10 @@ export default function LocationFooter() {
                   href={CONTACT.youtubeHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#C59B27] transition-colors"
+                  className="inline-flex items-center gap-2 underline underline-offset-4 decoration-white/22 hover:decoration-[#FCA5A5]/60 text-[#F87171] hover:text-[#FCA5A5] transition-all duration-200"
                 >
-                  YouTube: {CONTACT.youtubeHandle}
+                  <YoutubeIcon className="w-4 h-4 shrink-0" fill="currentColor" />
+                  <span>{CONTACT.youtubeHandle} &#8599;</span>
                 </a>
               </li>
             </ul>
