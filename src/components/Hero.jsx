@@ -12,8 +12,8 @@ export default function Hero() {
     >
       {/* High-res Poster Fallback Always Ready Beneath Video */}
       <img
-        src="/hero-poster.jpg"
-        alt="House of Kalakriti live online dance training"
+        src="/hero-poster.webp"
+        alt="Live online dance classes at House of Kalakriti"
         fetchPriority="high"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center"
@@ -25,7 +25,7 @@ export default function Hero() {
         muted
         loop
         playsInline
-        poster="/hero-poster.jpg"
+        poster="/hero-poster.webp"
         onCanPlay={() => setVideoReady(true)}
         className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
           videoReady ? 'opacity-100' : 'opacity-0'

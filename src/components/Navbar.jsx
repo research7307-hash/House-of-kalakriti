@@ -89,8 +89,8 @@ export default function Navbar() {
           {!logoError ? (
             <>
               <img
-                src="/logo.png"
-                alt="House of Kalakriti — Dance, Movement & Performing Arts"
+                src="/logo.webp"
+                alt="House of Kalakriti — Live Online Dance Classes"
                 onError={() => setLogoError(true)}
                 className="h-12 sm:h-14 w-auto object-contain mix-blend-lighten shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
               />

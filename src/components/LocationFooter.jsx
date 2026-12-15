@@ -99,8 +99,8 @@ export default function LocationFooter() {
         <div className="pt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div>
             <img
-              src="/logo.png"
-              alt="House of Kalakriti"
+              src="/logo.webp"
+              alt="House of Kalakriti — Live Online Dance Classes"
               loading="lazy"
               decoding="async"
               className="h-16 w-auto object-contain mix-blend-lighten mb-3"

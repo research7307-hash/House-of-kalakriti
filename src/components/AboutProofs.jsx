@@ -18,7 +18,7 @@ import {
 import { CONTACT, LIVE_TRIAL_WHATSAPP_URL, PROOF_ITEMS, isVideoProof, trackWhatsAppClick } from '../data/siteData';
 
 export default function AboutProofs() {
-  const [coachSrc, setCoachSrc] = useState('/proofs/anshika-coach.jpg');
+  const [coachSrc, setCoachSrc] = useState('/proofs/anshika-coach.webp');
   const [coachUnavailable, setCoachUnavailable] = useState(false);
   const [activeProofIndex, setActiveProofIndex] = useState(null);
   const [isZoomed, setIsZoomed] = useState(false);
@@ -194,12 +194,12 @@ export default function AboutProofs() {
               {!coachUnavailable ? (
                 <img
                   src={coachSrc}
-                  alt="Anshika — Founder & Lead Dance Coach at House of Kalakriti"
+                  alt="Anshika — Founder & Live Online Dance Coach at House of Kalakriti"
                   loading="lazy"
                   decoding="async"
                   onError={() => {
-                    if (coachSrc !== '/instructor.jpg') {
-                      setCoachSrc('/instructor.jpg');
+                    if (coachSrc !== '/instructor.webp') {
+                      setCoachSrc('/instructor.webp');
                     } else {
                       setCoachUnavailable(true);
                     }
@@ -362,7 +362,7 @@ export default function AboutProofs() {
                       >
                         <img
                           src={item.src}
-                          alt={item.title}
+                          alt={`${item.title} — House of Kalakriti dance workshop and stage moment`}
                           loading="lazy"
                           decoding="async"
                           className={`w-full h-full object-cover ${
@@ -714,7 +714,7 @@ export default function AboutProofs() {
               ) : (
                 <img
                   src={activeProof.src}
-                  alt={activeProof.title}
+                  alt={`${activeProof.title} — House of Kalakriti dance workshop and stage moment`}
                   decoding="async"
                   onClick={() => setIsZoomed((prev) => !prev)}
                   title={isZoomed ? 'Click to reset zoom' : 'Click to zoom in'}

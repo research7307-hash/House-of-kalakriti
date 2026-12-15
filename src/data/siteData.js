@@ -122,7 +122,7 @@ export const DANCE_STYLES = [
     title: 'Semi-Classical',
     description:
       'Graceful mudras and expressive storytelling in live online classes for kids, beginners, and women.',
-    image: '/styles/semi-classical.jpg',
+    image: '/styles/semi-classical.webp',
     imageClass: 'object-top',
     details: {
       howPerformed:
@@ -138,7 +138,7 @@ export const DANCE_STYLES = [
     title: 'Zumba',
     description:
       'High-energy live online dance fitness routines to build stamina at your own pace.',
-    image: '/styles/zumba.jpg',
+    image: '/styles/zumba.webp',
     details: {
       howPerformed:
         'Zumba feels more like a dance party than a workout—combining upbeat Latin, Bollywood, and international rhythms with easy-to-follow cardio steps that keep your heart rate energized.',
@@ -153,7 +153,7 @@ export const DANCE_STYLES = [
     title: 'Contemporary',
     description:
       'Expressive breath-led movement and fluid transitions coached live online from home.',
-    image: '/styles/contemporary.jpg',
+    image: '/styles/contemporary.webp',
     details: {
       howPerformed:
         'Contemporary dance is fluid, grounded, and deeply expressive. It uses breath, momentum, smooth transitions, and artistic body lines to tell a story through movement.',
@@ -168,7 +168,7 @@ export const DANCE_STYLES = [
     title: 'Bollywood',
     description:
       'Vibrant expressions and joyful choreography taught live online for kids, beginners, and all ages.',
-    image: '/styles/bollywood.jpg',
+    image: '/styles/bollywood.webp',
     imageClass: 'object-top',
     details: {
       howPerformed:
@@ -184,7 +184,7 @@ export const DANCE_STYLES = [
     title: 'Freestyle',
     description:
       'Unlock natural groove, rhythm, and confidence to any song in live online sessions.',
-    image: '/styles/freestyle.jpg',
+    image: '/styles/freestyle.webp',
     details: {
       howPerformed:
         'Freestyle is all about listening to the music and moving naturally in the moment—using rhythm, grooves, pauses, and personal style instead of memorizing fixed steps.',
@@ -199,7 +199,7 @@ export const DANCE_STYLES = [
     title: 'Haryanvi & Folklore',
     description:
       'Energetic traditional folk footwork and vibrant storytelling in live online classes.',
-    image: '/styles/haryanvi-folklore.jpg',
+    image: '/styles/haryanvi-folklore.webp',
     imageClass: 'object-center',
     details: {
       howPerformed:
@@ -215,7 +215,7 @@ export const DANCE_STYLES = [
     title: 'Stretching & Basic Fitness',
     description:
       'Guided full-body flexibility, posture alignment, and core conditioning live online.',
-    image: '/styles/stretching-fitness.jpg',
+    image: '/styles/stretching-fitness.webp',
     details: {
       howPerformed:
         'A calm, structured live movement session combining breath-guided mobility, full-body stretching, core activation, and light conditioning to support daily posture and dance.',
@@ -230,7 +230,7 @@ export const DANCE_STYLES = [
     title: 'Expressions & Stage Performance',
     description:
       'Facial expressions (Abhinaya), camera presence, and stage confidence taught live online.',
-    image: '/styles/expressions-stage.jpg',
+    image: '/styles/expressions-stage.webp',
     imageClass: 'object-[center_18%]',
     details: {
       howPerformed:
@@ -304,35 +304,35 @@ export function isVideoProof(item) {
 export const PROOF_ITEMS = [
   {
     id: 'proof-1',
-    src: '/proofs/proof-1.jpg',
+    src: '/proofs/proof-1.webp',
     tag: 'Certificate',
     title: 'Certificate of Appreciation — NTPC GEM',
     caption: '1-month Girls Empowerment Program, NTPC Singrauli (July 2024).',
   },
   {
     id: 'proof-2',
-    src: '/proofs/proof-2.jpg',
+    src: '/proofs/proof-2.webp',
     tag: 'Award',
     title: 'Stage Recognition & Award Presentation',
     caption: 'Honored on stage for choreography and performance direction.',
   },
   {
     id: 'proof-3',
-    src: '/proofs/proof-3.jpg',
+    src: '/proofs/proof-3.webp',
     tag: 'Workshop Highlight',
     title: 'Girl Empowerment Mission — 2024',
     caption: 'NTPC Singrauli stage showcase with participating young students.',
   },
   {
     id: 'proof-4',
-    src: '/proofs/proof-4.jpg',
+    src: '/proofs/proof-4.webp',
     tag: 'Stage Showcase',
     title: 'Balika Sashaktikaran Abhiyan — 2026',
     caption: 'Closing ceremony group showcase at NTPC Faridabad.',
   },
   {
     id: 'proof-5',
-    src: '/proofs/proof-5.jpg',
+    src: '/proofs/proof-5.webp',
     tag: 'Coaching In Action',
     title: 'Balika Sashaktikaran Abhiyan — 2023',
     caption: 'Leading synchronized group movement and rhythm training.',
@@ -353,7 +353,7 @@ export const PROOF_ITEMS = [
   },
   {
     id: 'proof-8',
-    src: '/proofs/proof-8.jpg',
+    src: '/proofs/proof-8.webp',
     tag: 'Award & Honor',
     title: 'Trophy & Memento Presentation',
     caption: 'Felicitation memento honoring dance coaching & dedication.',
@@ -361,7 +361,7 @@ export const PROOF_ITEMS = [
   },
   {
     id: 'proof-9',
-    src: '/proofs/proof-9.jpg',
+    src: '/proofs/proof-9.webp',
     tag: 'Student Mentoring',
     title: 'Coaching GEM Program Students',
     caption: 'Backstage and campus mentoring moments with young learners.',
@@ -369,7 +369,7 @@ export const PROOF_ITEMS = [
   },
   {
     id: 'proof-10',
-    src: '/proofs/proof-10.jpg',
+    src: '/proofs/proof-10.webp',
     tag: 'Showcase Prep',
     title: 'Young Performers — Stage Readiness',
     caption: 'Preparing costumed student performers for their stage presentation.',

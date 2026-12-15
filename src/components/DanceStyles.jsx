@@ -32,7 +32,7 @@ export default function DanceStyles({ onSelectStyle }) {
                 <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#211E1A]">
                   <img
                     src={style.image}
-                    alt={style.title}
+                    alt={`${style.title} — live online dance classes with personal guidance at House of Kalakriti`}
                     loading="lazy"
                     decoding="async"
                     className={`w-full h-full object-cover ${

@@ -43,7 +43,7 @@ export default function StyleDetailModal({ style, onClose }) {
         <div className="relative h-56 sm:h-72 bg-[#181613] overflow-hidden">
           <img
             src={style.image}
-            alt={style.title}
+            alt={`${style.title} — live online dance classes at House of Kalakriti`}
             decoding="async"
             className={`w-full h-full object-cover ${style.imageClass || 'object-center'}`}
           />
