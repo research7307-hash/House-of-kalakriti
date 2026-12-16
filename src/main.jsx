@@ -4,9 +4,10 @@ import App from './App.jsx';
 import './index.css';
 
 const rootElement = document.getElementById('root');
+const currentRoute = window.location.pathname || '/';
 const app = (
   <StrictMode>
-    <App />
+    <App route={currentRoute} />
   </StrictMode>
 );
 

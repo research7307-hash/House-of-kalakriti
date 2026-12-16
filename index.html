@@ -91,16 +91,36 @@
         "@type": ["DanceSchool", "PerformingArtsTheater"],
         "@id": "https://houseofkalakriti.in/#business",
         "name": "House of Kalakriti",
-        "description": "Live online dance classes with personal attention at your own pace for kids, beginners, women, and all age groups with Anshika across Belly Dance, Semi-Classical, Bollywood, Zumba, Contemporary, and Freestyle.",
+        "description": "Live online dance classes via Zoom and Google Meet with personal attention across 9 styles (Belly Dance, Semi-Classical, Bollywood, Contemporary, Zumba, Freestyle, Haryanvi & Folklore, Stretching & Basic Fitness, Expressions & Stage Performance), plus online & offline Wedding & Sangeet Choreography by Anshika.",
         "url": "https://houseofkalakriti.in/",
         "logo": "https://houseofkalakriti.in/logo.png",
         "image": "https://houseofkalakriti.in/logo.png",
         "telephone": "+91-9334730782",
-        "areaServed": "Worldwide (Live Online)",
+        "areaServed": ["Worldwide (Live Online)", "Delhi NCR", "India"],
         "founder": {
-          "@type": "Person",
-          "name": "Anshika"
+          "@id": "https://houseofkalakriti.in/#anshika"
         },
+        "sameAs": [
+          "https://www.instagram.com/_theanshika16_",
+          "https://youtube.com/@dancexanshika"
+        ]
+      }
+    </script>
+
+    <!-- Founder / Instructor Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://houseofkalakriti.in/#anshika",
+        "name": "Anshika",
+        "jobTitle": "Founder, Dance Coach & Wedding Choreographer",
+        "worksFor": {
+          "@id": "https://houseofkalakriti.in/#business"
+        },
+        "url": "https://houseofkalakriti.in/#about",
+        "image": "https://houseofkalakriti.in/proofs/anshika-coach.webp",
+        "description": "Founder of House of Kalakriti with 5+ years of teaching experience, coaching live online classes across 9 styles plus online and offline wedding & sangeet choreography, and leading 60-student stage events and official dance workshops at NTPC Singrauli in 2024 and NTPC Faridabad in 2026.",
         "sameAs": [
           "https://www.instagram.com/_theanshika16_",
           "https://youtube.com/@dancexanshika"
@@ -135,7 +155,15 @@
             "name": "Which dance styles can I learn online?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can choose from Belly Dance, Bollywood, and Semi-Classical—or combine elements based on your fitness and learning goals."
+              "text": "You can learn 9 regular live online styles—Belly Dance, Semi-Classical, Bollywood, Contemporary, Zumba, Freestyle, Haryanvi & Folklore, Stretching & Basic Fitness, and Expressions & Stage Performance—plus online & offline Wedding & Sangeet Choreography tailored to your goals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Wedding & Sangeet Choreography work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can book either the entire sangeet event or separate individual performances—such as a bride entry, groom entry, couple dance, family group dance, or friends/bridesmaids act—either live online over Zoom/Google Meet or offline on-site. Message us on WhatsApp to share your songs and event dates."
             }
           },
           {

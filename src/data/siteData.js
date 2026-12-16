@@ -20,6 +20,7 @@ export const TRIAL_STYLE_OPTIONS = [
   'Haryanvi & Folklore',
   'Stretching & Basic Fitness',
   'Expressions & Stage Performance',
+  'Wedding & Sangeet Choreography (Online & Offline)',
   'Other',
 ];
 
@@ -241,6 +242,22 @@ export const DANCE_STYLES = [
         'Kids, stage performers, video creators, and beginners who know basic steps and want magnetic screen and stage presence.',
     },
   },
+  {
+    id: 'wedding-sangeet-choreography',
+    title: 'Wedding & Sangeet Choreography',
+    description:
+      'Online & offline choreography for full sangeet events or individual bride, groom, couple, family & friends routines.',
+    image: '/styles/wedding.webp',
+    imageClass: 'object-top',
+    details: {
+      howPerformed:
+        'We offer both live online and offline on-site wedding & sangeet choreography. Book full-event sangeet production or individual routines—including bride entry, groom entry, couple dance, family group performances, and friends or bridesmaids acts—blending Bollywood, folk, and semi-classical moves tailored to every performer.',
+      whatYouLearn:
+        'Rehearse live online via Zoom/Google Meet from anywhere worldwide, or schedule offline on-site sessions across Delhi NCR and India. Every package covers custom song curation, audio mixing, simplified steps for non-dancers, and clear stage formation cues.',
+      bestFor:
+        'Brides, grooms, couples, families, friends/bridesmaids groups, and NRI wedding parties seeking either complete sangeet event choreography or polished individual performances—online or on-site.',
+    },
+  },
 ];
 
 export const LEARNING_LEVELS = [
@@ -418,7 +435,12 @@ export const FAQ_ITEMS = [
   {
     question: 'Which dance styles can I learn online?',
     answer:
-      'You can choose from Belly Dance, Bollywood, and Semi-Classical—or combine elements based on your fitness and learning goals.',
+      'You can learn 9 regular live online styles—Belly Dance, Semi-Classical, Bollywood, Contemporary, Zumba, Freestyle, Haryanvi & Folklore, Stretching & Basic Fitness, and Expressions & Stage Performance—plus online & offline Wedding & Sangeet Choreography tailored to your goals.',
+  },
+  {
+    question: 'How does Wedding & Sangeet Choreography work?',
+    answer:
+      'You can book either the entire sangeet event or separate individual performances—such as a bride entry, groom entry, couple dance, family group dance, or friends/bridesmaids act—either live online over Zoom/Google Meet or offline on-site. Message us on WhatsApp to share your songs and event dates.',
   },
   {
     question: 'What do I need at home to attend a class?',

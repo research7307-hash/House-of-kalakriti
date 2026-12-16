@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const ROUTES = ['/'];
+
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, 'dist');
 const ssrDir = path.join(rootDir, 'dist-ssr');
@@ -10,15 +12,23 @@ const sitemapPath = path.join(distDir, 'sitemap.xml');
 const ssrEntryUrl = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href;
 
 const { render } = await import(ssrEntryUrl);
-const appHtml = render();
-
 const template = fs.readFileSync(indexHtmlPath, 'utf-8');
+
 if (!template.includes('<!--app-html-->')) {
   throw new Error('Missing <!--app-html--> placeholder in dist/index.html');
 }
 
-const prerenderedHtml = template.replace('<!--app-html-->', appHtml);
-fs.writeFileSync(indexHtmlPath, prerenderedHtml, 'utf-8');
+for (const route of ROUTES) {
+  const appHtml = render(route);
+  const renderedHtml = template.replace('<!--app-html-->', appHtml);
+  const cleanRoute = route.replace(/^\/+|\/+$/g, '');
+  const outPath = cleanRoute
+    ? path.join(distDir, cleanRoute, 'index.html')
+    : indexHtmlPath;
+
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, renderedHtml, 'utf-8');
+}
 
 if (fs.existsSync(sitemapPath)) {
   const today = new Date().toISOString().slice(0, 10);
@@ -31,4 +41,6 @@ if (fs.existsSync(sitemapPath)) {
 }
 
 fs.rmSync(ssrDir, { recursive: true, force: true });
-console.log('Prerendered dist/index.html and refreshed dist/sitemap.xml');
+console.log(
+  `Prerendered ${ROUTES.length} route(s) (${ROUTES.join(', ')}) and refreshed dist/sitemap.xml`
+);
